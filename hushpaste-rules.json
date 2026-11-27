@@ -179,7 +179,7 @@
       "label": "Password or secret in a key=value line",
       "category": "secrets",
       "severity": "high",
-      "pattern": "(?:password|passwd|pwd|secret(?:[_-]?(?:access[_-]?)?key)?|token|api[_-]?(?:key|secret)|apikey|access[_-]?key|private[_-]?key)[\"']?\\s*[:=]\\s*[\"']?([^\\s\"',;]{6,})",
+      "pattern": "(?:password|passwd|pwd|пароль|құпия[ _-]?сөз|ş[iİ]fre|parola|secret(?:[_-]?(?:access[_-]?)?key)?|token|api[_-]?(?:key|secret)|apikey|access[_-]?key|private[_-]?key)[\"']?\\s*[:=]\\s*[\"']?([^\\s\"',;]{6,})",
       "flags": "gi",
       "validator": null,
       "group": 1,

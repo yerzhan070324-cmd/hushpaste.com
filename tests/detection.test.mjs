@@ -27,6 +27,14 @@ function restore(reply, tokens) {
 const types = (text, extra) => Array.from(analyze(text, extra).tokens, t => t.type);
 
 const MASKED = [
+  ['пароль: Test12345', 'SECRET'],
+  ['Пароль = Qwerty!2026', 'SECRET'],
+  ['ПАРОЛЬ: Test12345', 'SECRET'],
+  ['құпиясөз: Test12345', 'SECRET'],
+  ['Құпия сөз: Test12345', 'SECRET'],
+  ['şifre: Test12345', 'SECRET'],
+  ['ŞİFRE: Test12345', 'SECRET'],
+  ['Parola=Test12345', 'SECRET'],
   ['SECRET_KEY=abc123xyz789', 'SECRET'],
   ['key sk_live_51Hx9aQ2kLmN8pQrStUv here', 'API_KEY'],
   ['AKIAIOSFODNN7EXAMPLE', 'AWS_KEY'],
@@ -54,6 +62,8 @@ for (const [text, type] of MASKED) {
 }
 
 const LEFT_ALONE = [
+  ['Я забыл пароль и не могу войти', 'a Russian sentence about a password'],
+  ['Şifre değiştirmek istiyorum', 'a Turkish sentence about a password'],
   ['order 123456789012 shipped', 'a 12-digit number that is not a valid IIN'],
   ['card 4111 1111 1111 1112', 'a card number that fails the Luhn check'],
   ['IBAN DE89370400440532013001', 'an IBAN that fails mod-97'],
