@@ -125,3 +125,21 @@ for (const [name, html] of pages) {
     assert.deepEqual(scripts, ['<script src="/app.js">']);
   });
 }
+
+// File reading: unsupported bytes must be rejected, never shown as a safe version.
+const fStart = app.indexOf('  // ---- file text');
+const fEnd = app.indexOf('  // ---- open or drop a file');
+const fctx = { TextDecoder, Uint8Array, DataView, Response, Blob, DecompressionStream };
+vm.runInNewContext(app.slice(fStart, fEnd) + 'this.fileText = fileText;', fctx);
+const read = async bytes => fctx.fileText(new Uint8Array(bytes).buffer);
+
+test('reads UTF-8 text', async () => {
+  assert.equal(await read(Buffer.from('Пароль: Test12345')), 'Пароль: Test12345');
+});
+for (const [why, bytes] of [
+  ['a PDF', Buffer.from('%PDF-1.3\nstream')],
+  ['a ZIP that is not a Word file', Buffer.from('PK\u0003\u0004 not really a zip, just some bytes')],
+  ['binary data', Buffer.from([0xff, 0xd8, 0xff, 0x00])],
+]) {
+  test(`rejects ${why}`, async () => { await assert.rejects(read(bytes)); });
+}

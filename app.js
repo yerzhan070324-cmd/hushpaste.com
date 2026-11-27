@@ -6,6 +6,7 @@ var I18N = {
     restored: function (n) { return n === 1 ? '1 value restored' : n + ' values restored'; },
     tooLong: function (max) { return 'This text is longer than ' + max + ' characters, so nothing was processed. Split it into smaller parts.'; },
     notProcessed: 'not processed',
+    fileUnsupported: 'This file can’t be read. Use a Word (.docx) or UTF-8 text file. PDF isn’t supported yet.',
     fileTooLarge: 'This file is too large. Open a smaller part of it.',
     high: 'HIGH RISK · DO NOT PASTE UNMASKED', medium: 'PERSONAL DATA FOUND', none: 'NOTHING SENSITIVE DETECTED',
     copied: 'Copied',
@@ -26,6 +27,7 @@ var I18N = {
     restored: function (n) { return 'восстановлено: ' + n; },
     tooLong: function (max) { return 'Текст длиннее ' + max + ' символов, поэтому он не обработан. Разбейте его на части.'; },
     notProcessed: 'не обработано',
+    fileUnsupported: 'Этот файл не читается. Используйте Word (.docx) или текстовый файл UTF-8. PDF пока не поддерживается.',
     fileTooLarge: 'Файл слишком большой. Откройте его часть.',
     high: 'ВЫСОКИЙ РИСК · НЕ ВСТАВЛЯЙТЕ БЕЗ МАСКИРОВКИ', medium: 'НАЙДЕНЫ ЛИЧНЫЕ ДАННЫЕ', none: 'НИЧЕГО ЧУВСТВИТЕЛЬНОГО НЕ НАЙДЕНО',
     copied: 'Скопировано',
@@ -47,6 +49,7 @@ var I18N = {
     restored: function (n) { return n + ' değer geri yüklendi'; },
     tooLong: function (max) { return 'Bu metin ' + max + ' karakterden uzun, bu yüzden işlenmedi. Daha küçük parçalara bölün.'; },
     notProcessed: 'işlenmedi',
+    fileUnsupported: 'Bu dosya okunamıyor. Word (.docx) veya UTF-8 metin dosyası kullanın. PDF henüz desteklenmiyor.',
     fileTooLarge: 'Bu dosya çok büyük. Daha küçük bir bölümünü açın.',
     high: 'YÜKSEK RİSK · MASKELEMEDEN YAPIŞTIRMAYIN', medium: 'KİŞİSEL VERİ BULUNDU', none: 'HASSAS BİR ŞEY BULUNMADI',
     copied: 'Kopyalandı',
@@ -262,14 +265,62 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     box.innerHTML = '<span class="lvl ' + level + '">' + title + '</span>' + chips;
   }
 
+  // ---- file text (plain text and Word .docx) ----
+  function fileText(buf) {
+    var bytes = new Uint8Array(buf);
+    if (bytes[0] === 0x50 && bytes[1] === 0x4B) return docxText(bytes);
+    var text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    if (text.slice(0, 5) === '%PDF-' || text.indexOf('\u0000') !== -1) throw new Error('unsupported');
+    return text;
+  }
+  // A .docx is a ZIP archive. Find each text part in its central directory and unpack it in the browser.
+  function docxText(bytes) {
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var end = bytes.length - 22;
+    while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) throw new Error('unsupported');
+    var count = view.getUint16(end + 10, true), p = view.getUint32(end + 16, true), parts = {};
+    for (var i = 0; i < count; i++) {
+      var nameLen = view.getUint16(p + 28, true);
+      var name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
+      parts[name] = { method: view.getUint16(p + 10, true), size: view.getUint32(p + 20, true), full: view.getUint32(p + 24, true), at: view.getUint32(p + 42, true) };
+      p += 46 + nameLen + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
+    }
+    if (!parts['word/document.xml']) throw new Error('unsupported');
+    var names = Object.keys(parts).filter(function (n) { return /^word\/(header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(n); }).sort();
+    names.unshift('word/document.xml');
+    return Promise.all(names.map(function (n) {
+      var f = parts[n];
+      if (f.full > 20000000) throw new Error('too large');
+      var from = f.at + 30 + view.getUint16(f.at + 26, true) + view.getUint16(f.at + 28, true);
+      var data = bytes.subarray(from, from + f.size);
+      if (f.method === 0) return new TextDecoder().decode(data);
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    })).then(function (xmls) {
+      var text = xmls.map(wordXmlText).filter(function (t) { return t.trim(); }).join('\n');
+      if (!text) throw new Error('empty');
+      return text;
+    });
+  }
+  function wordXmlText(xml) {
+    var out = '', re = /<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<w:tab\/>|<w:(?:br|cr)(?:\s[^>]*)?\/>|<\/w:p>/g, m;
+    while ((m = re.exec(xml))) out += m[1] !== undefined ? m[1] : m[0] === '<w:tab/>' ? '\t' : '\n';
+    return out.replace(/&(lt|gt|quot|apos|amp|#\d+|#x[0-9a-fA-F]+);/g, function (_, e) {
+      if (e.charAt(0) === '#') return String.fromCodePoint(e.charAt(1) === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1)));
+      return { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' }[e];
+    });
+  }
+
   // ---- open or drop a file (read locally, never uploaded) ----
   function loadFile(file) {
     if (!file) return;
-    if (file.size > MAX_CHARS * 4) { src.value = ''; render(); $('out').textContent = T.fileTooLarge; return; }
-    var r = new FileReader();
-    r.onload = function () { src.value = String(r.result || ''); render(); };
-    r.readAsText(file);
+    if (file.size > MAX_CHARS * 4) { showFileError(T.fileTooLarge); return; }
+    file.arrayBuffer().then(fileText).then(function (text) {
+      src.value = text; render();
+    }).catch(function () { showFileError(T.fileUnsupported); });
   }
+  // Clear both boxes first, so unread file bytes are never shown as a "safe version".
+  function showFileError(msg) { src.value = ''; render(); $('out').textContent = msg; }
   $('btnFile').addEventListener('click', function () { $('file').click(); });
   $('file').addEventListener('change', function () { loadFile(this.files && this.files[0]); this.value = ''; });
   var srcPanel = src.parentNode;
