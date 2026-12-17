@@ -61,3 +61,10 @@ label{display:block;margin:18px 0 7px;font-weight:600}
  .actions a{flex:1;text-align:center}
  h2{font-size:1.24rem}
 }
+#modes{display:flex;width:fit-content;margin:0 auto 15px;padding:4px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+#modes[hidden]{display:none}
+#modes button{width:auto;min-height:40px;padding:7px 15px;background:transparent;color:var(--sub);white-space:nowrap}
+#modes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#draftError{color:var(--bad)}
+#question:not(:empty){background:var(--tint);padding:12px;border-radius:10px;margin-top:16px}
+#question:empty,#reviewAI:empty,#draftError:empty,#ideaProgress:empty,#draftProgress:empty{display:none}

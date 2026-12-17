@@ -1,0 +1,11 @@
+{
+  "name": "hushpaste-prompt-ai",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "82331", "simple": { "limit": 8, "period": 60 } }
+  ]
+}
