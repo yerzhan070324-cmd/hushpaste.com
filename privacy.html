@@ -43,14 +43,14 @@ footer{padding:48px 0 56px;color:var(--mute);font-size:14px}
 <h1>Privacy</h1>
 <p class="lead">The short version: the text you mask in Hushpaste is processed in your browser. We never receive it.</p>
 
-<div class="box"><p>Last updated: 12 October 2026</p></div>
+<div class="box"><p>Last updated: 17 December 2026</p></div>
 
 <h2>What stays on your device</h2>
 <ul>
 <li>Text you paste into the free tool is detected, masked and restored by JavaScript running on this page. It is not sent to us or to any other server.</li>
 <li>The map between placeholders and real values lives in the open tab and disappears when you close it.</li>
-<li>We do not use accounts, and no third-party JavaScript runs on this site. We do count page visits, and we do it without script: a GoatCounter tracking pixel, a 1&times;1 image request that records only which page was opened and when. It runs no JavaScript, sets no cookies, cannot read the page, and never sees anything you paste.</li>
-<li>The pages carry a Content Security Policy that allows two outgoing requests and nothing else: the waitlist form to Formspree, and the visit-counting image to GoatCounter. Third-party scripts remain blocked outright.</li>
+<li>We do not use accounts, and all scripts are served from this site. Opening a PDF or screenshot downloads local processing tools (PDF.js or Tesseract.js) and, for images, language models. The file contents stay on the device. These downloads reveal the requested tools and languages to the site host. We do count page visits, and we do it without script: a GoatCounter tracking pixel, a 1&times;1 image request that records only which page was opened and when. It runs no JavaScript, sets no cookies, cannot read the page, and never sees anything you paste.</li>
+<li>The pages carry a Content Security Policy that allows requests to two external services: the waitlist form to Formspree, and the visit-counting image to GoatCounter. Third-party scripts remain blocked outright.</li>
 </ul>
 
 <h2>What we collect</h2>

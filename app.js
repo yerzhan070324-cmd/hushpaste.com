@@ -4,7 +4,6 @@ var I18N = {
   en: {
     tooLong: function (max) { return 'This text is longer than ' + max + ' characters, so nothing was processed. Split it into smaller parts.'; },
     notProcessed: 'not processed',
-    fileUnsupported: 'This file can’t be read. Use a Word (.docx) or UTF-8 text file. PDF isn’t supported yet.',
     fileTooLarge: 'This file is too large. Open a smaller part of it.',
     high: 'HIGH RISK · DO NOT PASTE UNMASKED', medium: 'PERSONAL DATA FOUND', none: 'NOTHING SENSITIVE DETECTED',
     copied: 'Copied',
@@ -22,7 +21,6 @@ var I18N = {
   ru: {
     tooLong: function (max) { return 'Текст длиннее ' + max + ' символов, поэтому он не обработан. Разбейте его на части.'; },
     notProcessed: 'не обработано',
-    fileUnsupported: 'Этот файл не читается. Используйте Word (.docx) или текстовый файл UTF-8. PDF пока не поддерживается.',
     fileTooLarge: 'Файл слишком большой. Откройте его часть.',
     high: 'ВЫСОКИЙ РИСК · НЕ ВСТАВЛЯЙТЕ БЕЗ МАСКИРОВКИ', medium: 'НАЙДЕНЫ ЛИЧНЫЕ ДАННЫЕ', none: 'НИЧЕГО ЧУВСТВИТЕЛЬНОГО НЕ НАЙДЕНО',
     copied: 'Скопировано',
@@ -41,7 +39,6 @@ var I18N = {
   tr: {
     tooLong: function (max) { return 'Bu metin ' + max + ' karakterden uzun, bu yüzden işlenmedi. Daha küçük parçalara bölün.'; },
     notProcessed: 'işlenmedi',
-    fileUnsupported: 'Bu dosya okunamıyor. Word (.docx) veya UTF-8 metin dosyası kullanın. PDF henüz desteklenmiyor.',
     fileTooLarge: 'Bu dosya çok büyük. Daha küçük bir bölümünü açın.',
     high: 'YÜKSEK RİSK · MASKELEMEDEN YAPIŞTIRMAYIN', medium: 'KİŞİSEL VERİ BULUNDU', none: 'HASSAS BİR ŞEY BULUNMADI',
     copied: 'Kopyalandı',
@@ -57,6 +54,16 @@ var I18N = {
     saveFailedHtml: 'Form gönderilemedi. <a href="mailto:hello@gethushpaste.com?subject=Waitlist">hello@gethushpaste.com</a> adresine yazın, sizi elle ekleyeyim.',
     sample: "Bu API isteği neden başarısız oldu?\n\nE-posta: alex@example.com\nAPI anahtarı: sk-test-8d7f3c2a1b0e\nIP adresi: 192.168.1.42\nTelefon: +1 415 555 0142"
   }
+};
+I18N.kk = {
+  ...I18N.en,
+  labels:{'Private key':'Жабық кілт','API key':'API кілті','Database URL':'Дерекқор сілтемесі','Password':'Құпиясөз','Phone':'Телефон','Card number':'Карта нөмірі','IIN':'ЖСН','IP address':'IP мекенжайы','Your words':'Таңдалған сөздер','Passport':'Паспорт','Secret in URL':'Сілтемедегі құпия дерек'},
+  tooLong:n=>'Мәтін '+n+' таңбадан ұзын. Бөліп енгіз.', notProcessed:'Өңделмеді',
+  fileTooLarge:'Файл тым үлкен.', high:'Қауіп жоғары. Деректерді жасыр.', medium:'Жеке деректер табылды', none:'Құпия деректер анықталмады',
+  copied:'Көшірілді', exampleReply:(a,b)=>a+' және '+b+' мәндерін тексер.',
+  netZero:'Бет жүктелгеннен бері сұрау болмады.',netSome:n=>'Бет жүктелгеннен кейінгі сұраулар саны — '+n, netHow:'Тексеру үшін Network бөлімін аш.',
+  badEmail:'Пошта мекенжайын тексер.', joining:'Қосылуда…', saveFailed:'Қайталап көр.', saveFailedHtml:'Қайталап көр.',
+  sample:'Неге сұрау орындалмады?\n\nПошта: alex@example.com\nAPI key: sk-test-8d7f3c2a1b0e\nIP: 192.168.1.42\nТелефон: +1 415 555 0142'
 };
 var T = I18N[LANG] || I18N.en;
 
@@ -147,9 +154,9 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     };
   });
 
-  function analyze(text, extra) {
+  function analyze(text, extra, selections = []) {
     var rules = [];
-    (extra || '').split(',').forEach(function (t) {
+    (extra || '').split(',').concat(selections).forEach(function (t) {
       var w = t.trim();
       if (w.length >= 2) rules.push({ id: 'CUSTOM', re: new RegExp(w.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'), 'gi'), group: null, validator: null });
     });
@@ -172,7 +179,13 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     });
     found.sort(function (a, b) { return a.start - b.start || a.pri - b.pri || b.end - a.end; });
     var acc = [], last = 0;
-    found.forEach(function (f) { if (f.start >= last) { acc.push(f); last = f.end; } });
+    found.forEach(function (f) { if (f.start >= last) { acc.push(f); last = f.end; }
+      else if (f.end > last) {
+        // A selection overlapping a detected value must never expose its suffix.
+        const prev = acc[acc.length - 1];
+        prev.end = last = f.end;
+        prev.value = text.slice(prev.start, last);
+      } });
 
     // placeholders already present in the text must not be reused
     var existing = Object.create(null);
@@ -192,7 +205,8 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
         map[key] = ph;
         order.push({ ph: ph, orig: f.value, type: f.type });
       }
-      html += '<span class="tok">' + esc(map[key]) + '</span>';
+      const kind = f.type === 'CUSTOM' ? 'manual' : (RULE_META[f.type] || [])[1] === 'high' ? 'secret' : 'personal';
+      html += '<span class="tok" data-kind="' + kind + '">' + esc(map[key]) + '</span>';
       plain += map[key];
       pos = f.end;
     });
@@ -206,6 +220,12 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
   var mirror = $('mirror'), sampleShowing = true;
   var copyButton = $('copy1'), replyButton = $('copy2');
   var ui = {
+    kk: {
+      count:n=>n+' жасырылды', restored:n=>n+' қайтарылды',length:n=>n+' таңба',
+      noCopy:'Мәтінді өзің көшір.', ready:n=>n+' мән дайын', none:'Алдымен деректерді жасыр.',
+      example:(a,b)=>a+' үшін '+b+' мекенжайынан кіруді тексер.', update:'Мәтін өзгерді. Жаңа белгілер үшін жауапты өшір.',
+      file:'Файл ашылды',loading:'Оқылуда…',change:'Тілді ауыстырсаң, мәтін өшеді. Жалғастырасың ба?'
+    },
     en: {
       count: n => n + ' hidden', restored: n => n + ' restored', length: n => n + (n === 1 ? ' character' : ' characters'),
       noCopy: 'Select the result and copy it manually.', ready: n => n + (n === 1 ? ' original available' : ' originals available'),
@@ -232,6 +252,38 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     }
   }[LANG];
   var replyMap = null;
+  const selections = new Set();
+  const labels = {
+    en:['Hide selection','Check unrecognized placeholders before copying.', 'Check extracted text for missing or incorrect words before sharing.', 'PDF page without text. Open a screenshot of that page instead.', 'Cannot read this file. Try an unlocked text PDF, PNG, JPEG, WebP, DOCX or UTF-8 text.', 'Limit: 10 MB, 80 PDF pages, 16 MP per image and 300,000 characters.', 'Undo', 'Cancel', 'Select 2–500 characters.'],
+    ru:['Скрыть выделенное','Проверь неизвестные метки перед копированием.', 'Проверь распознанный текст. Возможны ошибки и пропуски.', 'В PDF есть страница без текста. Открой её скриншот.', 'Не удалось прочитать файл. Подойдут PDF с текстом без пароля, PNG, JPEG, WebP, DOCX и текст UTF-8.', 'Лимиты — 10 МБ, 80 страниц PDF, 16 Мп и 300 000 символов.', 'Отменить', 'Стоп', 'Выдели от 2 до 500 символов.'],
+    tr:['Seçimi gizle','Kopyalamadan önce bilinmeyen etiketleri kontrol et.', 'Paylaşmadan önce eksik veya hatalı kelimeleri kontrol et.', 'PDF sayfasında metin yok. Ekran görüntüsünü aç.', 'Dosya okunamadı. Şifresiz metin PDF, PNG, JPEG, WebP, DOCX veya UTF-8 metin dene.', 'Sınırlar: 10 MB, 80 PDF sayfası, 16 MP ve 300.000 karakter.', 'Geri al', 'İptal', '2–500 karakter seç.'],
+    kk:['Таңдалғанды жасыру','Көшіру алдында белгісіз белгілерді тексер.', 'Мәтінде қате немесе түсіп қалған сөздер болуы мүмкін. Тексеріп шық.', 'PDF бетінде мәтін жоқ. Скриншотты аш.', 'Файл оқылмады. Мәтіні бар PDF, PNG, JPEG, WebP, DOCX немесе UTF-8 файлын аш.', 'Шектеулер — 10 МБ, 80 бет, 16 Мп және 300 000 таңба.', 'Болдырмау','Тоқтату','2–500 таңбаны таңда.']
+  }[LANG];
+  let activeImport;
+  function cancelImport() {
+    if (activeImport) activeImport.abort();
+    activeImport = null;
+    $('importState').hidden = true;
+  }
+  $('cancelImport').onclick = () => { ++fileVersion; cancelImport(); render(); };
+  $('cancelImport').textContent = labels[7];
+  $('hideSelection').textContent = labels[0];
+  $('undoSelection').textContent = labels[6];
+  function showSelection() {
+    $('hideSelection').hidden = src.selectionEnd <= src.selectionStart || sampleShowing;
+  }
+  document.addEventListener('selectionchange', showSelection);
+  src.addEventListener('select', showSelection);
+  $('hideSelection').onpointerdown = e => e.preventDefault();
+  $('hideSelection').onclick = () => {
+    const phrase = src.value.slice(src.selectionStart, src.selectionEnd).trim();
+    if (phrase.length < 2 || phrase.length > 500 || selections.size >= 100) return notice(labels[8]);
+    selections.add(phrase);
+    src.setSelectionRange(src.selectionEnd, src.selectionEnd);
+    showSelection();
+    schedule();
+  };
+  $('undoSelection').onclick = () => { selections.delete([...selections].pop()); schedule(); };
   function notice(text) {
     clearTimeout(noticeTimer);
     $('feedback').textContent = text;
@@ -258,6 +310,8 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     var tooLong = reply.value.length > MAX_CHARS;
     var result = restoreWithMap(tooLong ? '' : reply.value, originals);
     restoredText = result.text;
+    $('unknown').hidden = !/\[[a-z][a-z_ -]{0,40}[_ -]\d{1,6}\]/i.test(restoredText);
+    $('unknown').textContent = labels[1];
     $('restored').textContent = tooLong ? T.tooLong(MAX_CHARS) : restoredText;
     $('restCount').textContent = tooLong ? T.notProcessed : ui.restored(result.hits);
     $('restCount').classList.toggle('idle', !result.hits);
@@ -279,7 +333,7 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     clearTimeout(timer);
     var text = src.value;
     if (text.length > MAX_CHARS) error = T.tooLong(MAX_CHARS.toLocaleString());
-    var a = error ? {tokens: [], plain: '', count: 0, raw: '', html: ''} : analyze(text, terms.value);
+    var a = error ? {tokens: [], plain: '', count: 0, raw: '', html: ''} : analyze(text, terms.value, [...selections]);
     cur = { tokens: a.tokens, masked: a.plain };
     $('out').innerHTML = error ? esc(error) : a.html;
     $('out').classList.toggle('err', !!error);
@@ -288,6 +342,7 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     $('length').textContent = ui.length(a.plain.length.toLocaleString(LANG));
     copyButton.disabled = !a.plain.trim();
     $('btnClear').disabled = !text && !error && !terms.value && !reply.value;
+    $('undoSelection').hidden = !selections.size;
     var n = terms.value.split(',').filter(t => t.trim().length > 1).length;
     if (!$('btnTerms').dataset.label) $('btnTerms').dataset.label = $('btnTerms').textContent;
     $('btnTerms').querySelector('span').textContent = $('btnTerms').dataset.label + (n ? ' (' + n + ')' : '');
@@ -375,31 +430,53 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
 
   // ---- open or drop a file (read locally, never uploaded) ----
   // ---- interactive editor ----
-  function loadFile(file) {
+  async function loadFile(file) {
     if (!file) return;
-    var version = ++fileVersion;
-    if (file.size > MAX_CHARS * 4) {
-      render(T.fileTooLarge);
-      notice(T.fileTooLarge);
-      return;
-    }
-    copyButton.disabled = true;
-    notice(ui.loading);
-    file.arrayBuffer().then(fileText).then(function (text) {
+    cancelImport();
+    clearTimeout(timer);
+    $('review').hidden = true;
+    const version = ++fileVersion;
+    const controller = activeImport = new AbortController();
+    const timeout = setTimeout(() => {
       if (version !== fileVersion) return;
-      if (!text.trim()) throw new Error('empty');
+      ++fileVersion;
+      cancelImport();
+      render(labels[4]);
+    }, 120000);
+    const progress = value => {
+      if (version === fileVersion) $('importProgress').textContent = ui.loading + ' ' + value;
+    };
+    $('importState').hidden = false;
+    progress('');
+    copyButton.disabled = $('mapBox').disabled = true;
+    const rich = /\.(pdf|png|jpe?g|webp)$/i.test(file.name) || /^(application\/pdf|image\/)/.test(file.type);
+    try {
+      if (file.size > (rich ? 10485760 : MAX_CHARS * 4)) throw Error('limit');
+      const text = rich ? await (await import('/imports.js')).extract(file, LANG, progress, controller.signal, MAX_CHARS)
+                        : await fileText(await file.arrayBuffer());
+      if (version !== fileVersion) return;
+      if (!text.trim()) throw Error('empty');
+      if (text.length > MAX_CHARS) throw Error('limit');
       setSource(text, false);
-      notice(text.length > MAX_CHARS ? T.tooLong(MAX_CHARS) : ui.file);
-    }).catch(function () {
+      if (rich) {
+        $('review').textContent = labels[2];
+        $('review').hidden = false;
+      }
+      notice(ui.file);
+    } catch (err) {
       if (version !== fileVersion) return;
-      // A failed import must never leave a stale result ready to copy.
-      render(T.fileUnsupported);
-      notice(T.fileUnsupported);
-    });
+      cancelImport();
+      const reason = err.message === 'limit' ? (rich ? labels[5] : T.fileTooLarge) : err.message === 'scan' ? labels[3] : labels[4];
+      render(reason);
+      notice(reason);
+    } finally { clearTimeout(timeout); }
   }
 
   function setSource(text, sample) {
     ++fileVersion;
+    cancelImport();
+    selections.clear();
+    $('hideSelection').hidden = $('review').hidden = true;
     sampleShowing = sample;
     src.value = text;
     src.scrollTop = 0;
@@ -421,6 +498,7 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
   });
 
   function schedule() {
+    cancelImport();
     ++fileVersion;
     clearTimeout(timer);
     if (src.value.length < 20000) return render();
@@ -508,14 +586,29 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
       if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
   });
+  // Keep pending replacements in their original tab while drafting a prompt.
+  document.querySelectorAll('.studio-entry, .studio-link').forEach(link => {
+    link.addEventListener('click', () => {
+      link.target = ((!sampleShowing && src.value) || terms.value || reply.value || activeImport) ? '_blank' : '_self';
+      link.rel = 'noopener';
+    });
+  });
   document.querySelectorAll('.languages a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (a.lang === LANG || (((!sampleShowing && src.value) || terms.value || reply.value) && !window.confirm(ui.change))) e.preventDefault();
     });
   });
 
-  src.addEventListener('input', () => { sampleShowing = false; schedule(); });
-  src.addEventListener('paste', () => { if (sampleShowing) src.select(); });
+  src.addEventListener('input', () => {
+    sampleShowing = false;
+    if (!src.value) { selections.clear(); $('review').hidden = true; }
+    schedule();
+  });
+  src.addEventListener('paste', e => {
+    const image = e.clipboardData?.files[0];
+    if (image && image.type.startsWith('image/')) { e.preventDefault(); loadFile(image); }
+    else if (sampleShowing) src.select();
+  });
   src.addEventListener('focus', () => { if (sampleShowing) src.select(); });
   src.addEventListener('mouseup', e => { if (sampleShowing && src.selectionStart === src.selectionEnd) { src.select(); e.preventDefault(); } });
   src.addEventListener('scroll', alignMirror);

@@ -10,21 +10,22 @@ class Element {
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(){this.children=[];}
   scrollIntoView(){}
+  setAttribute(){}
   focus(){}
   select(){}
 }
 test('each homepage exposes the local prompt studio with an explicit language',()=>{
-  for(const [name,lang] of [['index.html','en'],['ru/index.html','ru'],['tr/index.html','tr']]){
-    assert.ok(read(name).includes('class="note prompt-entry"><a href="/prompt/?lang='+lang+'"'));
+  for(const [name,lang] of [['index.html','en'],['ru/index.html','ru'],['tr/index.html','tr'],['kk/index.html','kk']]){
+    assert.ok(read(name).includes('class="studio-entry" href="/prompt/?lang='+lang+'"'));
   }
   assert.match(html,/connect-src 'none'/);
 });
-for(const lang of ['en','ru','tr'])test(lang+': personal idea, choice, custom details, length, copy and stale result',async()=>{
+for(const lang of ['en','ru','tr','kk'])test(lang+': personal idea, choice, custom details, length, copy and stale result',async()=>{
   const ids=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
   const selected={value:'1'};
   let clipboard;
   vm.runInNewContext(script,{
-    document:{documentElement:{},getElementById:id=>ids[id],createElement:()=>new Element(),querySelector:()=>selected},
+    document:{documentElement:{},querySelectorAll:()=>[],getElementById:id=>ids[id],createElement:()=>new Element(),querySelector:()=>selected},
     navigator:{clipboard:{writeText:async s=>{clipboard=s;}}},
     URLSearchParams,location:{search:'?lang='+lang},fetch:()=>assert.fail('Studio must not send input')
   });

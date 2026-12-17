@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://hushpaste.goatcounter.com; connect-src https://formspree.io; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta name="waitlist-url" content="https://formspree.io/f/mnpjvzbo">
+<title>Hushpaste — деректерді жасыру</title>
+<link rel="canonical" href="https://gethushpaste.com/kk/">
+<link rel="alternate" hreflang="en" href="https://gethushpaste.com/">
+<link rel="alternate" hreflang="ru" href="https://gethushpaste.com/ru/">
+<link rel="alternate" hreflang="tr" href="https://gethushpaste.com/tr/">
+<link rel="alternate" hreflang="kk" href="https://gethushpaste.com/kk/">
+<link rel="alternate" hreflang="x-default" href="https://gethushpaste.com/">
+<meta property="og:url" content="https://gethushpaste.com/kk/">
+<meta name="description" content="ЖИ чатына жібермес бұрын құпия деректерді браузерде жасыр.">
+<meta property="og:title" content="Hushpaste — деректерді жасыру">
+<meta property="og:description" content="ЖИ чатына жібермес бұрын құпия деректерді браузерде жасыр.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hushpaste">
+<meta property="og:image" content="https://gethushpaste.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hushpaste — деректерді жасыру">
+<meta name="twitter:description" content="ЖИ чатына жібермес бұрын құпия деректерді браузерде жасыр.">
+<meta name="twitter:image" content="https://gethushpaste.com/og-image.png">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/home.css?v=70a25181">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 24 6V13C24 19 19.5 23.5 14 26 8.5 23.5 4 19 4 13V6Z' fill='%23C8F751'/%3E%3Crect x='9' y='12' width='10' height='3' rx='1.5' fill='%230C110E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/kk/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hushpaste">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body id="top">
+<a class="skip" href="#src">Редакторға өту</a>
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="32" height="34" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1 25 5V13C25 19 20 24 14 27 8 24 3 19 3 13V5Z" fill="currentColor"/><rect x="8" y="12" width="12" height="3.7" rx="1.85" class="bar"/></svg>Hushpaste</a>
+  <nav class="nav web-only" aria-label="Мәзір"><a class="studio-link" href="/prompt/?lang=kk">Prompt Studio</a><a href="#how">Қалай жұмыс істейді</a><a href="#detects">Нені жасырады</a><a href="#faq">Сұрақтар</a><a href="/guides/" target="_blank" rel="noopener">Нұсқаулықтар</a></nav>
+  <div class="controls">
+   <details class="pop languages">
+    <summary aria-label="Тіл"><svg class="i i-globe" aria-hidden="true"><use href="/art/icons.svg#globe"/></svg>ҚАЗ<svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></summary>
+    <div><a href="/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr">Türkçe</a><a href="/kk/" lang="kk" aria-current="page">Қазақша</a></div>
+   </details>
+   <a class="github" href="https://github.com/yerzhan070324-cmd/hushpaste.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><svg class="i i-github" aria-hidden="true"><use href="/art/icons.svg#github"/></svg><span>GitHub</span></a>
+   <details class="pop mobile-menu web-only">
+    <summary aria-label="Мәзір"><svg class="i i-menu" aria-hidden="true"><use href="/art/icons.svg#menu"/></svg></summary><nav><a class="studio-link" href="/prompt/?lang=kk">Prompt Studio</a><a href="#how">Қалай жұмыс істейді</a><a href="#detects">Нені жасырады</a><a href="#faq">Сұрақтар</a><a href="/guides/" target="_blank" rel="noopener">Нұсқаулықтар</a></nav>
+   </details>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero web-only" aria-labelledby="h-hero">
+  <img src="/art/plane.svg" width="254" height="192" class="plane" alt="">
+  <h1 id="h-hero">Еркін жаз. <span>Сырыңды сақта.</span></h1>
+  <p>ЖИ-ге жібермес бұрын API кілттерін, құпиясөздерді және жеке деректерді жасыр. <br>Жауаптағы деректерді қалпына келтір.</p>
+  <img src="/art/hush.svg" width="228" height="196" class="hush" alt="">
+ </section>
+ <a class="studio-entry" href="/prompt/?lang=kk">
+  <span class="studio-symbol"><svg aria-hidden="true"><use href="/art/icons.svg#sample"/></svg></span>
+  <span class="studio-copy"><strong>Prompt Studio</strong><small>Идеяңнан дайын промпт құрастыр</small></span>
+  <svg class="studio-arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+ </a>
+ <section id="demo" aria-label="Hushpaste">
+  <div class="toolbar">
+   <div class="switch" role="tablist" aria-label="Hushpaste">
+    <button role="tab" id="maskTab" aria-selected="true" aria-controls="maskPanel"><svg class="i i-mask" aria-hidden="true"><use href="/art/icons.svg#mask"/></svg>Жасыру</button>
+    <button role="tab" id="restoreTab" aria-selected="false" aria-controls="restorePanel" tabindex="-1"><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Қалпына келтіру</button>
+   </div>
+   <button class="local" id="local" aria-label="Браузерде өңделеді" aria-haspopup="dialog"><i></i><span>Браузерде өңделеді</span><span>Осы құрылғыда</span><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg></button>
+  </div>
+  <div id="importState" class="import-msg" hidden><span role="status" id="importProgress"></span><button id="cancelImport"></button></div>
+  <div id="maskPanel" role="tabpanel" aria-labelledby="maskTab">
+   <div class="workspace">
+    <div class="pane left" id="sourcePanel">
+     <div class="pane-head">
+      <h3><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><label for="src">Бастапқы мәтін</label></h3>
+      <div class="actions"><button type="button" hidden id="undoSelection"></button><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Үлгі</span></button><button type="button" class="trash" id="btnClear" title="Тазарту" aria-label="Тазарту"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <div class="writing">
+      <div aria-hidden="true" class="editor" id="mirror"></div>
+      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Мәтін, PDF, скриншот немесе DOCX енгіз…"></textarea>
+     </div>
+     <div class="pane-foot">
+      <div class="actions">
+       <button type="button" hidden id="hideSelection"></button><button type="button" id="btnFile" title="PDF · DOCX · TXT · PNG · JPEG · WebP"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Файл ашу</span></button><input id="file" type="file" hidden>
+       <button type="button" id="btnTerms"><svg class="i i-add" aria-hidden="true"><use href="/art/icons.svg#add"/></svg><span>Сөз қосу</span></button>
+      </div>
+      <button class="jump" data-jump="out">Нәтиже</button>
+     </div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-checkshield" aria-hidden="true"><use href="/art/icons.svg#checkshield"/></svg>Өңделген мәтін</h3>
+      <button class="count" id="mapBox" title="Ауыстыруларды тексеру" aria-haspopup="dialog"><span id="count" role="status">Жасырылған деректер</span><svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></button>
+     </div>
+     <div class="out editor" id="out" tabindex="0" aria-label="Өңделген мәтін" data-placeholder="Өңделген мәтін осында шығады."></div>
+     <div class="pane-foot">
+      <div class="length" id="length"></div>
+      <button type="button" class="primary" id="copy1"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Мәтінді көшіру</span></button>
+     </div>
+    </div>
+   </div>
+   <p class="import-msg" id="review" hidden></p>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Жіберер алдында тексер. Аты-жөн мен мекенжайды өзің қос.</p>
+  </div>
+  <div id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
+   <div class="workspace">
+    <div class="pane left">
+     <div class="pane-head">
+      <h3><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><label for="reply">ЖИ жауабы</label></h3>
+      <div class="actions"><button type="button" id="btnExample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Үлгі</span></button><button type="button" class="trash" id="clearReply" title="Тазарту" aria-label="Тазарту"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <textarea class="editor" id="reply" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="ЖИ жауабын осында енгіз…"></textarea>
+     <div class="pane-foot"><span id="keyCount" class="length"></span><button class="jump" data-jump="restored">Нәтиже</button></div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Қалпына келген мәтін</h3><span class="count" id="restCount" role="status"></span>
+     </div>
+     <div class="out editor" id="restored" tabindex="0" aria-label="Қалпына келген мәтін" data-placeholder="Бастапқы мәндері бар жауап осында шығады."></div>
+     <div class="pane-foot"><button type="button" class="primary" id="copy2"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Жауапты көшіру</span></button></div>
+    </div>
+   </div>
+   <p class="import-msg" id="unknown" role="status" hidden></p>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Тек өзгеріссіз қалған белгілер қалпына келеді.</p>
+  </div>
+  <p id="feedback" role="status" hidden></p>
+  <div class="gochat" id="gochat"><span>Үйлесімді сервистер</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-openai" aria-hidden="true"><use href="/art/icons.svg#openai"/></svg>ChatGPT</a>
+<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><svg class="i i-claude" aria-hidden="true"><use href="/art/icons.svg#claude"/></svg>Claude</a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><svg class="i i-gemini" aria-hidden="true"><use href="/art/icons.svg#gemini"/></svg>Gemini</a>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-copilot" aria-hidden="true"><use href="/art/icons.svg#copilot"/></svg>Copilot</a>
+<a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-deepseek" aria-hidden="true"><use href="/art/icons.svg#deepseek"/></svg>DeepSeek</a>
+</div>
+ </section>
+ <section class="web-only info-sec" id="how">
+  <h2>Қалай жұмыс істейді</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Мәтін енгіз немесе файл аш</h3><p>Мәтін, DOCX, PDF немесе скриншот аш. Жасыру үшін сөзді белгіле.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>ЖИ чатына көшір</h3><p>Белгіленген деректерді тексеріп, өңделген мәтінді чатқа көшір. Осы бетті жаппа.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Жауапты қалпына келтір</h3><p>«Қалпына келтіру» бөлімінде жауапты енгіз. Өзгермеген белгілер бастапқы мәндермен ауыстырылады.</p></article></div>
+  <a class="btn" href="#demo">Қолданып көру</a>
+ </section>
+ <section class="web-only split info-sec" id="detects">
+  <div><h2>Нені жасырады</h2><p>Hushpaste карта, IBAN және кейбір құжат нөмірлерінің бақылау цифрларын тексереді. Ерекше пішімдер анықталмай қалуы мүмкін. Мәтінді тексер.</p></div><ul class="chips">
+<li>API кілттері</li>
+<li>Токендер</li>
+<li>Құпиясөздер</li>
+<li>Дерекқор сілтемелері</li>
+<li>Электрондық пошта</li>
+<li>Телефон нөмірлері</li>
+<li>Карталар</li>
+<li>IBAN</li>
+<li>IP мекенжайлары</li>
+<li>Паспорттар</li>
+<li class="id">ҚР · ЖСН / БСН</li>
+<li class="id">TR · TC Kimlik</li>
+<li class="id">RU · СНИЛС / ИНН</li>
+</ul>
+ </section>
+ <section class="web-only split info-sec faq" id="faq">
+  <h2>Жиі қойылатын сұрақтар</h2><div><details><summary>Менің деректерімді көресіздер ме?</summary><p>Жоқ. Мәтін браузерде өңделеді және серверге жіберілмейді.</p></details>
+<details><summary>ЖИ белгіні өзгертсе ше?</summary><p>Ол өзгерген күйінде қалады. Тек дәл сәйкес келген белгілер қалпына келеді.</p></details>
+<details><summary>Қолданба ретінде орнатуға бола ма?</summary><p>Иә. iPhone құрылғысында бөлісу мәзірінен негізгі экранға қос. Android жүйесінде Chrome арқылы орнат.</p></details>
+<details><summary>Бұл тегін бе?</summary><p>Иә. Тіркелудің қажеті жоқ.</p></details>
+<details><summary>Тәуелсіз аудит жүргізілді ме?</summary><p>Әзірге жоқ. Код пен тесттер GitHub-та ашық.</p></details>
+</div>
+ </section>
+ <section class="web-only" id="join" aria-labelledby="h-join">
+<div class="card">
+<p class="eyebrow"><span class="soon">Компьютерге арналған бета</span></p>
+<h2 class="statement" id="h-join"><span id="pricing"></span>Браузер кеңейтімі</h2>
+<p class="muted" style="margin-top:8px">Chrome немесе Edge бүйірлік тақтасына мәтінді енгіз. Ол ашық беттерді оқымайды. Архивті ашып, кеңейтімдер бөлімінен әзірлеуші режимін қос та, буманы жүкте. Дүкенге шыққанда хабар алу үшін поштаңды қалдыр.</p><a class="btn quiet" href="/Hushpaste-panel.zip" download>Hushpaste-panel.zip ↓</a>
+<div class="wl">
+<form novalidate>
+<label for="email-cta">Электрондық пошта</label>
+<input id="email-cta" type="email" name="email" placeholder="you@company.com" autocomplete="email">
+<button type="submit" class="btn">Хабарлау</button>
+<p class="err" role="alert" hidden>Дұрыс пошта мекенжайын енгіз.</p>
+</form>
+<div class="ok" hidden><p class="big">Тізімге қосылдың.</p><p class="muted" style="margin-top:4px">Кеңейтім дайын болғанда хат жібереміз.</p><a class="btn quiet" href="/kit.html">Тегін нұсқаулықты ашу</a></div>
+<p class="small">Бір рет қана хат жібереміз. <a href="/privacy.html" target="_blank" rel="noopener">Құпиялық</a>.</p>
+</div>
+</div>
+</section>
+
+
+</main>
+<dialog aria-labelledby="localDialog-label" id="localDialog"><div class="dialoghead"><h2 id="localDialog-label">Браузерде өңделеді</h2><button data-close aria-label="Жабу"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><p>Мәтін мен ауыстыру тізімі осы бетте қалады. Жауапты қалпына келтіргенше бетті жаппа.</p><p id="netm" hidden></p></dialog>
+<dialog aria-labelledby="termsDialog-label" id="termsDialog"><div class="dialoghead"><h2 id="termsDialog-label">Жасырылатын сөздер</h2><button data-close aria-label="Жабу"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><label for="terms">Аты-жөнді, мекенжайды немесе сөз тіркестерін үтірмен бөл. Кемінде екі таңба енгіз.</label><input id="terms" type="text" placeholder="Acme, Project Falcon, Jane Doe" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="2000"><button type="button" data-close class="primary">Дайын</button></dialog>
+<dialog aria-labelledby="mapDialog-label" id="mapDialog"><div class="dialoghead"><h2 id="mapDialog-label">Ауыстыруларды тексеру</h2><button data-close aria-label="Жабу"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><div id="risk"></div><div id="map"></div></dialog>
+<footer><div class="wrap">
+<span>Hushpaste · Еркін жаз. Сырыңды сақта.</span>
+<nav aria-label="Төменгі мәзір"><a href="/privacy.html" target="_blank" rel="noopener">Құпиялық</a><a href="/guides/" target="_blank" rel="noopener">Нұсқаулықтар</a><a href="/kit.html" target="_blank" rel="noopener">Қауіпсіздік</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Байланыс</a></nav>
+</div></footer>
+
+<script src="/app.js?v=7c0ceb66"></script>
+
+<img src="https://hushpaste.goatcounter.com/count?p=/kk/&amp;t=Hushpaste%3A%20paste%20freely%2C%20leak%20nothing" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0">
+</body>
+</html>
