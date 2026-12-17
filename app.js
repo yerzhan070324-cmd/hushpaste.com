@@ -586,6 +586,13 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
       if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
   });
+  // Keep pending replacements in their original tab while drafting a prompt.
+  document.querySelectorAll('.studio-entry, .studio-link').forEach(link => {
+    link.addEventListener('click', () => {
+      link.target = ((!sampleShowing && src.value) || terms.value || reply.value || activeImport) ? '_blank' : '_self';
+      link.rel = 'noopener';
+    });
+  });
   document.querySelectorAll('.languages a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (a.lang === LANG || (((!sampleShowing && src.value) || terms.value || reply.value) && !window.confirm(ui.change))) e.preventDefault();
