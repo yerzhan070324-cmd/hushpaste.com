@@ -80,3 +80,7 @@ Two outgoing requests are permitted by the Content-Security-Policy and nothing e
 The free tool is live and working. The browser extension and the Pro and Team plans are scoped but not built; the home page collects a waitlist for them.
 
 Contact: **hello@gethushpaste.com**
+
+## Prompt Studio
+
+A separate, browser-only workspace at `/prompt/`: enter an idea, choose one of three template approaches, add requirements, and copy an editable short or detailed prompt to the chat of your choice. It does not call an AI model or send or mask the input. No server or API key is required.
