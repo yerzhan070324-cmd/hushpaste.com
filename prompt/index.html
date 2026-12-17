@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Turn a short idea into a ready-to-copy prompt."><title>Prompt Studio · Hushpaste</title>
 <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
 <body><main>
@@ -8,8 +8,8 @@
 <h1 id="title">From idea to prompt</h1><p id="intro">Get three approaches, choose one, add your requirements, and copy the finished prompt into any AI chat.</p>
 <section aria-labelledby="idea-label"><h2 id="idea-label">1. Your idea</h2>
 <label class="sr" for="idea" id="idea-access">Your idea</label><textarea id="idea" rows="3" maxlength="1000" placeholder="Example: improve the home page of my site"></textarea>
-<p class="hint" id="privacy">AI mode sends what you type here to the AI service as-is. This is separate from Hushpaste’s masking tool. Don’t enter secrets.</p>
-<div class="actions"><button type="button" id="options">Get 3 approaches</button><button type="button" class="alternate" id="sample">Try a sample</button></div>
+<p class="hint" id="privacy">This builder uses templates, not an AI model. It does not send or mask your text.</p>
+<div class="actions"><button type="button" id="options">Show 3 approaches</button><button type="button" class="alternate" id="sample">Try a sample</button></div>
 </section>
 <section id="steps" aria-labelledby="choose" hidden><h2 id="choose">2. Pick an approach</h2><fieldset><legend class="sr" id="pick-label">Choose one approach</legend><div id="choices"></div></fieldset>
 <label for="notes" id="notes-label">Add your requirements (optional)</label><textarea id="notes" rows="3" maxlength="3000"></textarea>

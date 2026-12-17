@@ -81,8 +81,6 @@ The free tool is live and working. The browser extension and the Pro and Team pl
 
 Contact: **hello@gethushpaste.com**
 
-## Prompt Studio (draft)
+## Prompt Studio
 
-A separate workflow at `/prompt/`: enter an idea, request three approaches, pick one, add constraints, build a prompt, and copy it into the chat of your choice. The static sample is explicitly labeled and makes no model calls. Prompt Studio does not mask data and is separate from the existing browser-only tool.
-
-The draft backend is a Cloudflare Worker with a Workers AI binding. GitHub Pages cannot serve that backend: its preview supports the sample only. Before enabling actual generation, deploy the Worker to an approved, access-restricted custom hostname with `wrangler.prompt.toml`; configure a dedicated AI Gateway with a verified usage cap, no caching and no body logging, set `AI_GATEWAY_ID`, and test a real request. Point the homepage links to the verified Studio hostname afterwards. Do not migrate the main masking site or put any API credentials in browser code. The backend caps request and output size; it does not promise arbitrarily large prompts. No backend is enabled by merging these files alone.
+A separate, browser-only workspace at `/prompt/`: enter an idea, choose one of three template approaches, add requirements, and copy an editable short or detailed prompt to the chat of your choice. It does not call an AI model or send or mask the input. No server or API key is required.
