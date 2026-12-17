@@ -366,3 +366,26 @@ footer nav{flex-wrap:wrap;gap:12px 26px}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important}
 }
+
+/* Keep the footer stable when a selection is active. */
+#hideSelection,.import-msg{background:var(--mint);color:var(--ink)}
+#hideSelection{font-weight:600}
+.actions:has(#hideSelection:not([hidden])) :is(#btnTerms,#btnFile),
+.actions:has(#undoSelection:not([hidden])) #btnSample{display:none}
+.import-msg{display:flex;gap:12px;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:12px;font-size:.92rem;margin-block:10px}
+#cancelImport{text-decoration:underline}
+#unknown{background:var(--raw)}
+@media(max-width:480px){
+ :lang(kk) .pane-head h3 .i{display:none}
+ :lang(kk) .switch button{font-size:.84rem}
+}
+.tok[data-kind="manual"]{--mark:#dce8ff}
+.tok[data-kind="secret"]{--mark:#ffe6b6}
+@media(prefers-color-scheme:dark){
+ .tok[data-kind="manual"]{--mark:#32466c}
+ .tok[data-kind="secret"]{--mark:#664923}
+}
+@media(prefers-reduced-motion:no-preference){
+ .import-msg{animation:appear .16s ease-out}
+ @keyframes appear{from{opacity:0;transform:translateY(-3px)}}
+}

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://hushpaste.goatcounter.com; connect-src https://formspree.io; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://hushpaste.goatcounter.com; connect-src https://formspree.io; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="waitlist-url" content="https://formspree.io/f/mnpjvzbo">
@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://gethushpaste.com/">
 <link rel="alternate" hreflang="ru" href="https://gethushpaste.com/ru/">
 <link rel="alternate" hreflang="tr" href="https://gethushpaste.com/tr/">
+<link rel="alternate" hreflang="kk" href="https://gethushpaste.com/kk/">
 <link rel="alternate" hreflang="x-default" href="https://gethushpaste.com/">
 <meta property="og:url" content="https://gethushpaste.com/tr/">
 <meta name="description" content="Hushpaste, API anahtarlarını, e-postaları, TC Kimlik ve IBAN&#x27;ı ChatGPT&#x27;ye yapıştırmadan önce tarayıcıda gizler ve yanıtta geri getirir.">
@@ -28,7 +29,7 @@
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/home.css?v=9d702a41">
+<link rel="stylesheet" href="/home.css?v=4a18c046">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 24 6V13C24 19 19.5 23.5 14 26 8.5 23.5 4 19 4 13V6Z' fill='%23C8F751'/%3E%3Crect x='9' y='12' width='10' height='3' rx='1.5' fill='%230C110E'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -47,7 +48,7 @@
   <div class="controls">
    <details class="pop languages">
     <summary aria-label="Dil"><svg class="i i-globe" aria-hidden="true"><use href="/art/icons.svg#globe"/></svg>TR<svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></summary>
-    <div><a href="/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr" aria-current="page">Türkçe<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a></div>
+    <div><a href="/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr" aria-current="page">Türkçe<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a><a href="/kk/" lang="kk">Қазақша</a></div>
    </details>
    <a class="github" href="https://github.com/yerzhan070324-cmd/hushpaste.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><svg class="i i-github" aria-hidden="true"><use href="/art/icons.svg#github"/></svg><span>GitHub</span></a>
    <details class="pop mobile-menu web-only">
@@ -71,20 +72,21 @@
    </div>
    <button class="local" id="local" aria-label="Tarayıcında çalışır" aria-haspopup="dialog"><i></i><span>Tarayıcında çalışır</span><span>Yerel</span><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg></button>
   </div>
+  <div id="importState" class="import-msg" hidden><span role="status" id="importProgress"></span><button id="cancelImport"></button></div>
   <div id="maskPanel" role="tabpanel" aria-labelledby="maskTab">
    <div class="workspace">
     <div class="pane left" id="sourcePanel">
      <div class="pane-head">
       <h3><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><label for="src">Orijinal metin</label></h3>
-      <div class="actions"><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Örnek</span></button><button type="button" class="trash" id="btnClear" title="Temizle" aria-label="Temizle"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+      <div class="actions"><button type="button" hidden id="undoSelection"></button><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Örnek</span></button><button type="button" class="trash" id="btnClear" title="Temizle" aria-label="Temizle"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
      </div>
      <div class="writing">
       <div aria-hidden="true" class="editor" id="mirror"></div>
-      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Metin yapıştır veya .txt, .log, .env ya da .docx dosyası bırak…"></textarea>
+      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Metin yapıştır veya PDF, ekran görüntüsü, DOCX ya da metin dosyası bırak…"></textarea>
      </div>
      <div class="pane-foot">
       <div class="actions">
-       <button type="button" id="btnFile"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Dosya</span></button><input id="file" type="file" hidden>
+       <button type="button" hidden id="hideSelection"></button><button type="button" id="btnFile" title="PDF · DOCX · TXT · PNG · JPEG · WebP"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Dosya</span></button><input id="file" type="file" hidden>
        <button type="button" id="btnTerms"><svg class="i i-add" aria-hidden="true"><use href="/art/icons.svg#add"/></svg><span>Kelime ekle</span></button>
       </div>
       <button class="jump" data-jump="out">Sonuç</button>
@@ -103,6 +105,7 @@
      </div>
     </div>
    </div>
+   <p class="import-msg" id="review" hidden></p>
    <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Paylaşmadan önce kontrol et. Adları ve adresleri elle ekle.</p>
   </div>
   <div id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
@@ -124,6 +127,7 @@
      <div class="pane-foot"><button type="button" class="primary" id="copy2"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Yanıtı kopyala</span></button></div>
     </div>
    </div>
+   <p class="import-msg" id="unknown" role="status" hidden></p>
    <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Sadece orijinal metinle birebir eşleşen yer tutucular geri yüklenir.</p>
   </div>
   <p id="feedback" role="status" hidden></p>
@@ -135,7 +139,7 @@
 </div>
  </section>
  <section class="web-only info-sec" id="how">
-  <h2>Nasıl çalışır?</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Metni ekle</h3><p>Mesaj, günlük kaydı veya Word belgesi ekle. Gizlemek istediğin adları ya da proje isimlerini belirt.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Sohbete kopyala</h3><p>Vurgulanan değişiklikleri kontrol edip gizlenmiş metni sohbete kopyala. Bu sekmeyi açık tut.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Yanıtı geri yükle</h3><p>“Yanıtı geri yükle” seçeneğini açıp yanıtı yapıştır. Değişmemiş yer tutucuların yerine asıl değerler gelir.</p></article></div>
+  <h2>Nasıl çalışır?</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Metni ekle</h3><p>Metin, DOCX, PDF veya ekran görüntüsü aç. Bir ifadeyi seçerek tüm eşleşmeleri gizle.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Sohbete kopyala</h3><p>Vurgulanan değişiklikleri kontrol edip gizlenmiş metni sohbete kopyala. Bu sekmeyi açık tut.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Yanıtı geri yükle</h3><p>“Yanıtı geri yükle” seçeneğini açıp yanıtı yapıştır. Değişmemiş yer tutucuların yerine asıl değerler gelir.</p></article></div>
   <a class="btn" href="#demo">Hushpaste’i dene</a>
  </section>
  <section class="web-only split info-sec" id="detects">
@@ -159,15 +163,15 @@
   <h2>Sık sorulan sorular</h2><div><details><summary>Verilerimi görebiliyor musunuz?</summary><p>Hayır. Her şey tarayıcınızda olur. Veri yolunda Hushpaste sunucusu yoktur.</p></details>
 <details><summary>Yapay zekâ bir yer tutucuyu değiştirirse?</summary><p>Olduğu gibi kalır. Yalnızca birebir eşleşmeler geri getirilir, tahmin yürütülmez.</p></details>
 <details><summary>Uygulama olarak yükleyebilir miyim?</summary><p>Evet. iPhone: Paylaş → Ana Ekrana Ekle. Android: Chrome'da Uygulamayı yükle.</p></details>
-<details><summary>Ücretsiz mi?</summary><p>Evet. İleride tarayıcı eklentili ücretli bir Pro sürümü de gelecek.</p></details>
+<details><summary>Ücretsiz mi?</summary><p>Evet. Tüm düzenleyici özellikleri ücretsiz. Hesap gerekmez.</p></details>
 <details><summary>Güvenlik denetimi yapıldı mı?</summary><p>Henüz değil. Kod ve testler GitHub'da herkese açık; bağımsız bir denetim planlanıyor.</p></details>
 </div>
  </section>
  <section class="web-only" id="join" aria-labelledby="h-join">
 <div class="card">
-<p class="eyebrow"><span class="soon">Yakında</span></p>
-<h2 class="statement" id="h-join"><span id="pricing"></span>Hushpaste Pro</h2>
-<p class="muted" style="margin-top:8px">Gönderdiğinizde verileri otomatik gizleyen bir tarayıcı eklentisi. E-postanızı bırakın, hazır olduğunda haber verelim.</p>
+<p class="eyebrow"><span class="soon">Masaüstü beta</span></p>
+<h2 class="statement" id="h-join"><span id="pricing"></span>Tarayıcı eklentisi</h2>
+<p class="muted" style="margin-top:8px">Chrome veya Edge yan paneline metin yapıştır. Sekmelerine erişmez. ZIP dosyasını çıkar, Uzantılar sayfasında geliştirici modunu aç ve Paketlenmemiş öğe yükle seçeneğini kullan. Mağaza sürümü için e-postanı bırak.</p><a class="btn quiet" href="/Hushpaste-panel.zip" download>Hushpaste-panel.zip ↓</a>
 <div class="wl">
 <form novalidate>
 <label for="email-cta">İş e-postası</label>
@@ -191,7 +195,7 @@
 <nav aria-label="Bağlantılar"><a href="/privacy.html" target="_blank" rel="noopener">Gizlilik</a><a href="/guides/" target="_blank" rel="noopener">Rehberler</a><a href="/kit.html" target="_blank" rel="noopener">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">İletişim</a></nav>
 </div></footer>
 
-<script src="/app.js?v=9d702a41"></script>
+<script src="/app.js?v=63fddcbf"></script>
 
 <img src="https://hushpaste.goatcounter.com/count?p=/tr/&amp;t=Hushpaste%3A%20yapay%20zek%C3%A2ya%20s%C4%B1z%C4%B1nt%C4%B1s%C4%B1z%20yap%C4%B1%C5%9Ft%C4%B1r%C4%B1n" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0">
 </body>
