@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Turn a short idea into a ready-to-copy prompt."><title>Prompt Studio · Hushpaste</title>
+<link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="./studio.css"><script defer src="studio.js"></script></head>
+<body>
+<header><div><a class="logo" href="/" id="home"><svg width="32" height="34" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1 25 5V13C25 19 20 24 14 27 8 24 3 19 3 13V5Z" fill="currentColor"/><rect x="8" y="12" width="12" height="3.7" rx="1.85" class="bar"/></svg>Hushpaste</a><a id="back" href="/">← Text editor</a></div></header>
+<main><div class="tool"><svg width="22" height="22" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg>Prompt Studio</div>
+<h1 id="title">From idea to prompt</h1><p id="intro">Get three approaches, choose one, add your requirements, and copy the finished prompt into any AI chat.</p>
+<section aria-labelledby="idea-label"><h2 id="idea-label">1. Your idea</h2>
+<label class="sr" for="idea" id="idea-access">Your idea</label><textarea id="idea" rows="3" maxlength="1000" placeholder="Example: improve the home page of my site"></textarea>
+<p id="error" role="alert"></p><p class="hint" id="privacy">The builder uses local templates. Personal details remain visible.</p>
+<div class="actions"><button type="button" id="options">Show 3 approaches</button><button type="button" class="alternate" id="sample">Try a sample</button></div>
+</section>
+<section id="steps" aria-labelledby="choose" hidden><h2 id="choose">2. Pick an approach</h2><fieldset><legend class="sr" id="pick-label">Choose one approach</legend><div id="choices"></div></fieldset>
+<label for="notes" id="notes-label">Add your requirements (optional)</label><textarea id="notes" rows="3" maxlength="3000"></textarea>
+<label for="length" id="length-label">Prompt length</label><select id="length"><option value="short">Short</option><option value="detailed">Detailed</option></select>
+<div class="actions"><button type="button" id="build">Build the full prompt</button></div></section>
+<section id="result" aria-labelledby="result-label" hidden><h2 id="result-label">3. Your prompt</h2><textarea id="output" aria-labelledby="result-label" rows="10" maxlength="24000"></textarea>
+<div class="actions"><button type="button" id="copy">Copy prompt</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a></div><p id="status" role="status"></p></section>
+
+</main></body></html>
