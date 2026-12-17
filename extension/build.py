@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
 manifest = {
-    "manifest_version": 3, "version": "0.1.0", "name": "Hushpaste",
+    "manifest_version": 3, "version": "0.1.1", "name": "Hushpaste",
     "description": "Mask private text and restore replies locally in a side panel.",
     "permissions": ["sidePanel"],
     "action": {"default_title": "Hushpaste"},
@@ -37,7 +37,7 @@ with ZipFile(root/'Hushpaste-panel.zip', 'w') as out:
     add('background.js', 'chrome.sidePanel.setPanelBehavior({openPanelOnActionClick: true});')
     for file in ['home.css','fonts.css','art/icons.svg','favicon-32.png']:
         add(file,(root/file).read_bytes())
-    for lang, hint in [('', 'Paste text…'),('ru/', 'Вставь текст…'),('kk/', 'Мәтінді енгіз…'),('tr/', 'Metin yapıştır…')]:
+    for lang, hint in [('', 'Paste text…'),('ru/', 'Вставьте текст…'),('kk/', 'Мәтінді енгіз…'),('tr/', 'Metin yapıştır…')]:
         name = lang+'index.html'
         add(name,panel((root/name).read_text(),hint))
     js = (root/'app.js').read_text().split('  // ---- plan picker')[0]

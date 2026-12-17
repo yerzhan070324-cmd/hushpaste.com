@@ -58,7 +58,7 @@ test('Prompt Studio keeps drafts in the page', () => {
   assert.match(html, /connect-src 'none'/);
   assert.doesNotMatch(script, /\b(fetch|localStorage|sessionStorage|XMLHttpRequest|sendBeacon|innerHTML)\b/);
   assert.match(html, /href="studio\.css"|href="\.\/studio\.css"/);
-  assert.match(html, /src="studio\.js"/);
+  assert.match(html, /src="studio\.js(?:\?v=[a-f0-9]{8})?"/);
 });
 
 for (const lang of ['en', 'ru', 'tr', 'kk']) {

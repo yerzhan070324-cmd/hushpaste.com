@@ -204,3 +204,24 @@ test('parsers are self-hosted and only loaded on demand', () => {
     assert.doesNotMatch(html, /src="[^"]*vendor/);
   }
 });
+
+test('mixed test key and IIN mask, repeat and restore without changing unrelated numbers', () => {
+  const key = 'sk-test-8d7f3c2a1b0e';
+  const iin = '040312500125';
+  const text = `Ключ API: ${key}\nИИН ${iin}\nПовтор ${iin}\nЗаказ 040312500126`;
+  const a = analyze(text);
+  assert.equal(a.plain, 'Ключ API: [API_KEY_1]\nИИН [KZ_IIN_1]\nПовтор [KZ_IIN_1]\nЗаказ 040312500126');
+  assert.equal(ctx.restoreWithMap(a.plain, a.tokens).text, text);
+});
+
+test('all editor locales link to the same free features and current script', () => {
+  const versions = new Set();
+  for (const [name, page] of pages) {
+    for (const fragment of ['class="studio-entry"', 'lang="kk"', 'href="/Hushpaste-panel.zip"']) {
+      assert.ok(page.includes(fragment), name + ' missing ' + fragment);
+    }
+    versions.add(page.match(/src="(\/app\.js[^"]*)"/)[1]);
+    assert.doesNotMatch(page, /Hushpaste Pro|Coming soon/);
+  }
+  assert.equal(versions.size, 1);
+});
