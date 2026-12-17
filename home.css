@@ -389,3 +389,38 @@ footer nav{flex-wrap:wrap;gap:12px 26px}
  .import-msg{animation:appear .16s ease-out}
  @keyframes appear{from{opacity:0;transform:translateY(-3px)}}
 }
+
+/* A second tool on the first screen, including installed mobile views. */
+.hero{padding-bottom:0}
+.studio-entry{
+ display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;
+ margin:24px auto 32px;padding:10px 18px 10px 11px;
+ background:var(--paper);border:1px solid var(--line);border-radius:17px;
+ box-shadow:var(--shade);color:var(--ink);text-decoration:none;
+ transition:border-color .16s,transform .16s
+}
+.studio-entry:hover{border-color:var(--ok);transform:translateY(-2px)}
+.studio-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;background:var(--acid);color:#151614}
+.studio-symbol svg{width:25px;height:25px}
+.studio-copy{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px}
+.studio-copy strong{font:700 1.17rem/1.15 var(--display);letter-spacing:-.03em}
+.studio-copy small{font:500 .95rem/1.35 var(--body);color:var(--sub)}
+.studio-arrow{flex:none;margin-left:auto}
+.nav .studio-link{font-weight:650}
+.nav a{white-space:nowrap}
+@media(max-width:1140px){
+ .site .nav{display:none}
+ .site .mobile-menu{display:block}
+}
+@media(max-width:900px){
+ .studio-entry{gap:11px;margin:18px auto 24px;padding:10px 13px 10px 10px}
+ .studio-copy{align-items:flex-start;flex-direction:column}
+ .studio-copy small{font-size:.9rem}
+}
+@media(max-width:520px){
+ .studio-entry{width:100%}
+ .studio-symbol{width:39px;height:39px}
+ .studio-copy strong{font-size:1.11rem}
+ .hero .plane{top:15%}
+ .hero .hush{top:12%}
+}
