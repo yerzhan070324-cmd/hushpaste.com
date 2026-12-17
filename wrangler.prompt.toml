@@ -1,0 +1,25 @@
+name = "hushpaste-prompt-studio"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-17"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "./prompt"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "PROMPT_LIMITER"
+namespace_id = "1043"
+simple = { limit = 8, period = 60 }
+
+[observability]
+enabled = false
+
+# Set AI_GATEWAY_ID only after configuring a Gateway on the intended account
+# with data logging/caching disabled and a usage cap. Configure a Worker custom
+# hostname before deploying, and restrict initial access at the edge.
