@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://hushpaste.goatcounter.com; connect-src https://formspree.io; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://hushpaste.goatcounter.com; connect-src https://formspree.io; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="waitlist-url" content="https://formspree.io/f/mnpjvzbo">
@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://gethushpaste.com/">
 <link rel="alternate" hreflang="ru" href="https://gethushpaste.com/ru/">
 <link rel="alternate" hreflang="tr" href="https://gethushpaste.com/tr/">
+<link rel="alternate" hreflang="kk" href="https://gethushpaste.com/kk/">
 <link rel="alternate" hreflang="x-default" href="https://gethushpaste.com/">
 <meta property="og:url" content="https://gethushpaste.com/">
 <meta name="description" content="Mask API keys, emails and other sensitive data in your browser before pasting into an AI chat, then restore them in the reply. Nothing is uploaded.">
@@ -28,7 +29,7 @@
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/home.css?v=9d702a41">
+<link rel="stylesheet" href="/home.css?v=4a18c046">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 24 6V13C24 19 19.5 23.5 14 26 8.5 23.5 4 19 4 13V6Z' fill='%23C8F751'/%3E%3Crect x='9' y='12' width='10' height='3' rx='1.5' fill='%230C110E'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -47,7 +48,7 @@
   <div class="controls">
    <details class="pop languages">
     <summary aria-label="Language"><svg class="i i-globe" aria-hidden="true"><use href="/art/icons.svg#globe"/></svg>EN<svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></summary>
-    <div><a href="/" lang="en" aria-current="page">English<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr">Türkçe</a></div>
+    <div><a href="/" lang="en" aria-current="page">English<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr">Türkçe</a><a href="/kk/" lang="kk">Қазақша</a></div>
    </details>
    <a class="github" href="https://github.com/yerzhan070324-cmd/hushpaste.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><svg class="i i-github" aria-hidden="true"><use href="/art/icons.svg#github"/></svg><span>GitHub</span></a>
    <details class="pop mobile-menu web-only">
@@ -71,20 +72,21 @@
    </div>
    <button class="local" id="local" aria-label="Runs locally in your browser" aria-haspopup="dialog"><i></i><span>Runs locally in your browser</span><span>Local only</span><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg></button>
   </div>
+  <div id="importState" class="import-msg" hidden><span role="status" id="importProgress"></span><button id="cancelImport"></button></div>
   <div id="maskPanel" role="tabpanel" aria-labelledby="maskTab">
    <div class="workspace">
     <div class="pane left" id="sourcePanel">
      <div class="pane-head">
       <h3><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><label for="src">Original text</label></h3>
-      <div class="actions"><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Sample</span></button><button type="button" class="trash" id="btnClear" title="Clear" aria-label="Clear"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+      <div class="actions"><button type="button" hidden id="undoSelection"></button><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Sample</span></button><button type="button" class="trash" id="btnClear" title="Clear" aria-label="Clear"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
      </div>
      <div class="writing">
       <div aria-hidden="true" class="editor" id="mirror"></div>
-      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Paste text here or drop a .txt, .log, .env or .docx file…"></textarea>
+      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Paste text or drop a PDF, screenshot, DOCX or text file…"></textarea>
      </div>
      <div class="pane-foot">
       <div class="actions">
-       <button type="button" id="btnFile"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Open file</span></button><input id="file" type="file" hidden>
+       <button type="button" hidden id="hideSelection"></button><button type="button" id="btnFile" title="PDF · DOCX · TXT · PNG · JPEG · WebP"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Open file</span></button><input id="file" type="file" hidden>
        <button type="button" id="btnTerms"><svg class="i i-add" aria-hidden="true"><use href="/art/icons.svg#add"/></svg><span>Add words</span></button>
       </div>
       <button class="jump" data-jump="out">See result</button>
@@ -103,6 +105,7 @@
      </div>
     </div>
    </div>
+   <p class="import-msg" id="review" hidden></p>
    <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Check before sharing. Add names and addresses manually.</p>
   </div>
   <div id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
@@ -124,6 +127,7 @@
      <div class="pane-foot"><button type="button" class="primary" id="copy2"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Copy reply</span></button></div>
     </div>
    </div>
+   <p class="import-msg" id="unknown" role="status" hidden></p>
    <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Only exact matches from the original text are restored.</p>
   </div>
   <p id="feedback" role="status" hidden></p>
@@ -135,7 +139,7 @@
 </div>
  </section>
  <section class="web-only info-sec" id="how">
-  <h2>How it works</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Paste or open a file</h3><p>Use a message, a log or a Word document. Add names or project terms you want to hide.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Copy to your AI chat</h3><p>Check the highlighted replacements, then copy the masked text to your chat. Keep this tab open.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Restore the reply</h3><p>Choose “Restore reply” and paste the answer. Hushpaste replaces each unchanged placeholder with its original value.</p></article></div>
+  <h2>How it works</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Paste or open a file</h3><p>Open text, DOCX, PDF or screenshots. Select a phrase to hide every occurrence.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Copy to your AI chat</h3><p>Check the highlighted replacements, then copy the masked text to your chat. Keep this tab open.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Restore the reply</h3><p>Choose “Restore reply” and paste the answer. Hushpaste replaces each unchanged placeholder with its original value.</p></article></div>
   <a class="btn" href="#demo">Try Hushpaste</a>
  </section>
  <section class="web-only split info-sec" id="detects">
@@ -159,15 +163,15 @@
   <h2>Common questions</h2><div><details><summary>Can you see my data?</summary><p>No. Everything happens in your browser. There is no Hushpaste server in the path.</p></details>
 <details><summary>What if the AI changes a placeholder?</summary><p>It stays as it is. Only exact matches are restored, nothing is guessed.</p></details>
 <details><summary>Can I install it as an app?</summary><p>Yes. iPhone: Share → Add to Home Screen. Android: Install app in Chrome.</p></details>
-<details><summary>Is it free?</summary><p>Yes. Later there will also be a paid Pro version with a browser extension.</p></details>
+<details><summary>Is it free?</summary><p>Yes. All editor features are free, with no account required.</p></details>
 <details><summary>Has it been audited?</summary><p>Not yet. The code and tests are public on GitHub, and an independent audit is planned.</p></details>
 </div>
  </section>
  <section class="web-only" id="join" aria-labelledby="h-join">
 <div class="card">
-<p class="eyebrow"><span class="soon">Coming soon</span></p>
-<h2 class="statement" id="h-join"><span id="pricing"></span>Hushpaste Pro</h2>
-<p class="muted" style="margin-top:8px">A browser extension that hides data automatically when you send. Leave your email and we'll tell you when it's ready.</p>
+<p class="eyebrow"><span class="soon">Desktop beta</span></p>
+<h2 class="statement" id="h-join"><span id="pricing"></span>Browser extension</h2>
+<p class="muted" style="margin-top:8px">Paste text into a separate Chrome or Edge side panel. It cannot read your tabs. Unzip, enable developer mode in Extensions, then choose Load unpacked. Leave your email below for the store release.</p><a class="btn quiet" href="/Hushpaste-panel.zip" download>Hushpaste-panel.zip ↓</a>
 <div class="wl">
 <form novalidate>
 <label for="email-cta">Work email</label>
@@ -191,7 +195,7 @@
 <nav aria-label="Footer"><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/guides/" target="_blank" rel="noopener">Guides</a><a href="/kit.html" target="_blank" rel="noopener">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Contact</a></nav>
 </div></footer>
 
-<script src="/app.js?v=9d702a41"></script>
+<script src="/app.js?v=63fddcbf"></script>
 
 <img src="https://hushpaste.goatcounter.com/count?p=/&amp;t=Hushpaste%3A%20paste%20freely%2C%20leak%20nothing" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0">
 </body>

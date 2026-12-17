@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url);
 const app = readFileSync(new URL('app.js', root), 'utf8');
-const pages = ['index.html', 'ru/index.html', 'tr/index.html'].map(p => [p, readFileSync(new URL(p, root), 'utf8')]);
+const pages = ['index.html', 'ru/index.html', 'tr/index.html', 'kk/index.html'].map(p => [p, readFileSync(new URL(p, root), 'utf8')]);
 
 // Load the detection core (rules, validators, analyze) without the page UI.
 const start = app.indexOf('  var RULES_DOC');
@@ -183,3 +183,24 @@ for (const [lang, strings] of Object.entries(locale.I18N)) {
     assert.equal(ctx.restoreWithMap(a.plain, a.tokens).text, strings.sample);
   });
 }
+
+test('manual selection preserves commas, repeated phrases and exact restoration', () => {
+  const original = 'Lin, Doe & Lin, Doe';
+  const a = analyze(original, '', ['Lin, Doe']);
+  assert.equal(a.plain, '[CUSTOM_1] & [CUSTOM_1]');
+  assert.equal(ctx.restoreWithMap(a.plain, a.tokens).text, original);
+});
+test('a manual prefix does not expose the rest of a detected email', () => {
+  const a = analyze('alex@example.com', '', ['alex']);
+  assert.equal(a.plain, '[CUSTOM_1]');
+  assert.equal(a.tokens[0].orig, 'alex@example.com');
+});
+test('parsers are self-hosted and only loaded on demand', () => {
+  const loaders = readFileSync(new URL('imports.js',root), 'utf8');
+  assert.doesNotMatch(loaders, /https?:|\bfetch\(/);
+  assert.match(loaders, /cacheMethod:'none'/);
+  for (const [,html] of pages) {
+    assert.match(html, /worker-src 'self';/);
+    assert.doesNotMatch(html, /src="[^"]*vendor/);
+  }
+});
