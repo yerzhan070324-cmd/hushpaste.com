@@ -25,9 +25,10 @@
 <meta name="twitter:title" content="Hushpaste: вставляйте в ИИ без утечек">
 <meta name="twitter:description" content="Скрывайте секреты и личные данные до того, как они попадут в чат с ИИ. Работает в браузере.">
 <meta name="twitter:image" content="https://gethushpaste.com/og-image.png">
-<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="/home.css?v=7f757a30">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/home.css?v=9d702a41">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 24 6V13C24 19 19.5 23.5 14 26 8.5 23.5 4 19 4 13V6Z' fill='%23C8F751'/%3E%3Crect x='9' y='12' width='10' height='3' rx='1.5' fill='%230C110E'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -37,82 +38,108 @@
 <meta name="apple-mobile-web-app-title" content="Hushpaste">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body>
-
-<header class="site"><div class="wrap">
-<a class="logo" href="/ru/"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L24 6 V13 C24 19 19.5 23.5 14 26 C8.5 23.5 4 19 4 13 V6 Z"/><rect x="9" y="12" width="10" height="3" rx="1.5"/></svg>Hushpaste</a>
-<nav class="top-links" aria-label="Основное">
-<a class="web-only" href="/guides/">Гайды</a>
-<span class="lang" aria-label="Language"><a href="/" lang="en">EN</a><a href="/ru/" lang="ru" aria-current="page">RU</a><a href="/tr/" lang="tr">TR</a></span>
-</nav>
-</div></header>
-
-<main class="wrap" id="top">
-
-<section class="hero web-only" aria-labelledby="h-hero">
-<h1 id="h-hero">Вставляйте в ИИ.<br><span class="hl">Без утечек.</span></h1>
-<p class="lede">Hushpaste скрывает пароли, ключи и личные данные, прежде чем вы отправите текст в ИИ. Ответ возвращается с настоящими значениями.</p>
-<div class="demo" role="img" aria-label="Пример: пароль, email и телефон превращаются в метки">
-<div class="hd" aria-hidden="true"><span>До → после</span><b class="badge">скрыто: 3</b></div>
-<div class="bd" aria-hidden="true">
-<div>password=<span class="sw" style="--d:0.00s"><span class="v">correct-horse</span><span class="tok">[SECRET_1]</span></span></div>
-<div><span class="sw" style="--d:0.45s"><span class="v">aigerim@example.kz</span><span class="tok">[EMAIL_1]</span></span></div>
-<div><span class="sw" style="--d:0.90s"><span class="v">+7 701 234 56 78</span><span class="tok">[PHONE_1]</span></span></div>
+<body id="top">
+<a class="skip" href="#src">К редактору</a>
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="32" height="34" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1 25 5V13C25 19 20 24 14 27 8 24 3 19 3 13V5Z" fill="currentColor"/><rect x="8" y="12" width="12" height="3.7" rx="1.85" class="bar"/></svg>Hushpaste</a>
+  <nav class="nav web-only" aria-label="Меню"><a href="#how">Как работает</a><a href="#detects">Что скрывает</a><a href="#faq">Вопросы</a><a href="/guides/" target="_blank" rel="noopener">Гайды</a></nav>
+  <div class="controls">
+   <details class="pop languages">
+    <summary aria-label="Язык"><svg class="i i-globe" aria-hidden="true"><use href="/art/icons.svg#globe"/></svg>RU<svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></summary>
+    <div><a href="/" lang="en">English</a><a href="/ru/" lang="ru" aria-current="page">Русский<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a><a href="/tr/" lang="tr">Türkçe</a></div>
+   </details>
+   <a class="github" href="https://github.com/yerzhan070324-cmd/hushpaste.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><svg class="i i-github" aria-hidden="true"><use href="/art/icons.svg#github"/></svg><span>GitHub</span></a>
+   <details class="pop mobile-menu web-only">
+    <summary aria-label="Меню"><svg class="i i-menu" aria-hidden="true"><use href="/art/icons.svg#menu"/></svg></summary><nav><a href="#how">Как работает</a><a href="#detects">Что скрывает</a><a href="#faq">Вопросы</a><a href="/guides/" target="_blank" rel="noopener">Гайды</a></nav>
+   </details>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero web-only" aria-labelledby="h-hero">
+  <img src="/art/plane.svg" width="254" height="192" class="plane" alt="">
+  <h1 id="h-hero">Пишите ИИ. <span>Без утечек.</span></h1>
+  <p>Скройте ключи API, пароли и личные данные перед отправкой в ИИ. <br>Вставьте ответ сюда, чтобы вернуть исходные значения.</p>
+  <img src="/art/hush.svg" width="228" height="196" class="hush" alt="">
+ </section>
+ <section id="demo" aria-label="Hushpaste">
+  <div class="toolbar">
+   <div class="switch" role="tablist" aria-label="Hushpaste">
+    <button role="tab" id="maskTab" aria-selected="true" aria-controls="maskPanel"><svg class="i i-mask" aria-hidden="true"><use href="/art/icons.svg#mask"/></svg>Скрыть данные</button>
+    <button role="tab" id="restoreTab" aria-selected="false" aria-controls="restorePanel" tabindex="-1"><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Вернуть данные</button>
+   </div>
+   <button class="local" id="local" aria-label="Работает в вашем браузере" aria-haspopup="dialog"><i></i><span>Работает в вашем браузере</span><span>Локально</span><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg></button>
+  </div>
+  <div id="maskPanel" role="tabpanel" aria-labelledby="maskTab">
+   <div class="workspace">
+    <div class="pane left" id="sourcePanel">
+     <div class="pane-head">
+      <h3><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><label for="src">Исходный текст</label></h3>
+      <div class="actions"><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Пример</span></button><button type="button" class="trash" id="btnClear" title="Очистить" aria-label="Очистить"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <div class="writing">
+      <div aria-hidden="true" class="editor" id="mirror"></div>
+      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Вставьте текст или перетащите файл .txt, .log, .env или .docx…"></textarea>
+     </div>
+     <div class="pane-foot">
+      <div class="actions">
+       <button type="button" id="btnFile"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Файл</span></button><input id="file" type="file" hidden>
+       <button type="button" id="btnTerms"><svg class="i i-add" aria-hidden="true"><use href="/art/icons.svg#add"/></svg><span>Свои слова</span></button>
+      </div>
+      <button class="jump" data-jump="out">Результат</button>
+     </div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-checkshield" aria-hidden="true"><use href="/art/icons.svg#checkshield"/></svg>После замены</h3>
+      <button class="count" id="mapBox" title="Посмотреть замены" aria-haspopup="dialog"><span id="count" role="status">Скрытые данные</span><svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></button>
+     </div>
+     <div class="out editor" id="out" tabindex="0" aria-label="После замены" data-placeholder="Здесь появится текст с заменами."></div>
+     <div class="pane-foot">
+      <div class="length" id="length"></div>
+      <button type="button" class="primary" id="copy1"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Скопировать текст</span></button>
+     </div>
+    </div>
+   </div>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Проверьте текст перед отправкой. Имена и адреса добавьте вручную.</p>
+  </div>
+  <div id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
+   <div class="workspace">
+    <div class="pane left">
+     <div class="pane-head">
+      <h3><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><label for="reply">Ответ ИИ</label></h3>
+      <div class="actions"><button type="button" id="btnExample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Пример</span></button><button type="button" class="trash" id="clearReply" title="Очистить" aria-label="Очистить"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <textarea class="editor" id="reply" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Вставьте сюда ответ ИИ с метками…"></textarea>
+     <div class="pane-foot"><span id="keyCount" class="length"></span><button class="jump" data-jump="restored">Результат</button></div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Текст с данными</h3><span class="count" id="restCount" role="status"></span>
+     </div>
+     <div class="out editor" id="restored" tabindex="0" aria-label="Текст с данными" data-placeholder="Здесь появится ответ с исходными значениями."></div>
+     <div class="pane-foot"><button type="button" class="primary" id="copy2"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Скопировать ответ</span></button></div>
+    </div>
+   </div>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Восстанавливаются только метки, которые ИИ оставил без изменений.</p>
+  </div>
+  <p id="feedback" role="status" hidden></p>
+  <div class="gochat" id="gochat"><span>Для работы с</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-openai" aria-hidden="true"><use href="/art/icons.svg#openai"/></svg>ChatGPT</a>
+<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><svg class="i i-claude" aria-hidden="true"><use href="/art/icons.svg#claude"/></svg>Claude</a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><svg class="i i-gemini" aria-hidden="true"><use href="/art/icons.svg#gemini"/></svg>Gemini</a>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-copilot" aria-hidden="true"><use href="/art/icons.svg#copilot"/></svg>Copilot</a>
+<a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-deepseek" aria-hidden="true"><use href="/art/icons.svg#deepseek"/></svg>DeepSeek</a>
 </div>
-</div>
-<ul class="facts">
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Работает в браузере</li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M17.5 17.5H7a5 5 0 0 1-.9-9.92"/><path d="M10.6 5.1A6 6 0 0 1 18 9h.5a3.5 3.5 0 0 1 2.2 6.22"/></svg>Ничего не загружается</li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Бесплатно</li>
-</ul>
-<a class="btn" href="#demo">Попробовать бесплатно</a>
-</section>
-
-<section id="demo" aria-labelledby="h-tool">
-<p class="eyebrow web-only">Бесплатный инструмент</p>
-<h2 id="h-tool">Попробуйте прямо здесь</h2>
-<p class="muted" style="margin-top:6px">Всё остаётся на этой странице.</p>
-
-<div class="step"><h3><span class="n" aria-hidden="true">1</span><label for="src">Вставьте текст</label></h3><div class="acts"><button type="button" class="mini" id="btnSample">Пример</button><button type="button" class="mini" id="btnClear">Очистить</button></div></div>
-<div class="panel">
-<textarea id="src" placeholder="Вставьте лог, письмо или конфиг" spellcheck="false"></textarea>
-<p class="drophint">Или <button type="button" id="btnFile">откройте файл</button>. Он читается только в этой вкладке.<input type="file" id="file" hidden></p>
-</div>
-<details class="extra">
-<summary>Скрыть ещё имена или компании</summary>
-<label for="terms">Слова для скрытия, через запятую</label>
-<input id="terms" type="text" placeholder="ТОО Ромашка, Проект Сокол, Айгерим Нурлановна" autocomplete="off">
-</details>
-
-<div class="step"><h3><span class="n" aria-hidden="true">2</span>Скопируйте безопасную версию</h3><span class="meta" id="count">0 совпадений</span></div>
-<div class="out" id="out" aria-live="polite"></div>
-<div class="risk" id="risk" role="status" aria-live="polite"></div>
-<p class="note">Имена и адреса не находятся автоматически. Добавьте их в шаге 1 и проверьте текст перед отправкой.</p>
-<button type="button" class="btn" id="copy1">Скопировать безопасный текст</button>
-<div class="gochat" id="gochat" hidden><span class="t">Вставьте в</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a><span class="gn">Откроется в новой вкладке. Эту не закрывайте.</span></div>
-<p class="netm" id="netm" role="status" hidden></p>
-<details class="map" id="mapBox" hidden>
-<summary>Что скрыто (хранится только в этой вкладке)</summary>
-<div id="map"></div>
-</details>
-
-<div class="step"><h3><span class="n" aria-hidden="true">3</span><label for="reply">Вставьте ответ ИИ</label></h3><div class="acts"><button type="button" class="mini" id="btnExample">Пример</button></div></div>
-<textarea id="reply" placeholder="Вставьте ответ ИИ сюда" spellcheck="false" style="min-height:120px"></textarea>
-<div class="step"><h3>Ответ с настоящими данными</h3><span class="meta" id="restCount">восстановлено: 0</span></div>
-<div class="out" id="restored" aria-live="polite"></div>
-<button type="button" class="btn quiet" id="copy2" style="margin-top:12px">Скопировать ответ</button>
-</section>
-
-<section class="web-only" aria-labelledby="h-why">
-<p class="eyebrow">Зачем</p>
-<h2 class="statement" id="h-why">Всё, что вы вставляете в ИИ, хранится <span class="hl">на чужом сервере.</span></h2>
-<p class="body">Hushpaste не пускает туда ваши секреты. Всё работает в браузере, ничего не загружается, а оригиналы исчезают, когда вы закрываете вкладку. <a href="https://github.com/yerzhan070324-cmd/hushpaste.com">Код открыт на GitHub</a>.</p>
-</section>
-
-<section class="web-only" id="detects" aria-labelledby="h-det">
-<p class="eyebrow">Что скрывает</p>
-<h2 class="statement" id="h-det">Он знает, как выглядят секреты.</h2>
-<ul class="chips">
+ </section>
+ <section class="web-only info-sec" id="how">
+  <h2>Как работает</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Вставьте текст</h3><p>Вставьте сообщение или откройте файл с логами либо документ Word. Добавьте имена и названия проектов вручную.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Отправьте текст в чат</h3><p>Проверьте выделенные замены и скопируйте текст в чат с ИИ. Оставьте эту вкладку открытой.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Восстановите ответ</h3><p>Выберите «Вернуть данные» и вставьте ответ ИИ. Hushpaste подставит исходные значения вместо неизменённых меток.</p></article></div>
+  <a class="btn" href="#demo">Попробовать</a>
+ </section>
+ <section class="web-only split info-sec" id="detects">
+  <div><h2>Что скрывает</h2><p>Hushpaste распознаёт известные форматы и проверяет контрольные цифры карт, IBAN и ряда документов. Нестандартные данные могут остаться в тексте. Проверьте результат перед отправкой.</p></div><ul class="chips">
 <li>API-ключи</li>
 <li>Токены</li>
 <li>Пароли</li>
@@ -127,19 +154,16 @@
 <li class="id">TR · TC Kimlik</li>
 <li class="id">RU · СНИЛС / ИНН</li>
 </ul>
-<p class="muted small-note">Карты, IBAN и номера документов проверяются по официальным контрольным цифрам, поэтому обычные числа не трогаются.</p>
-</section>
-
-<section class="web-only faq" id="faq" aria-labelledby="h-faq">
-<h2 id="h-faq">Вопросы</h2>
-<details><summary>Вы видите мои данные?</summary><p>Нет. Всё происходит в вашем браузере. Серверов Hushpaste на пути данных нет.</p></details>
+ </section>
+ <section class="web-only split info-sec faq" id="faq">
+  <h2>Частые вопросы</h2><div><details><summary>Вы видите мои данные?</summary><p>Нет. Всё происходит в вашем браузере. Серверов Hushpaste на пути данных нет.</p></details>
 <details><summary>Что если ИИ изменит метку?</summary><p>Она останется как есть. Восстанавливаются только точные совпадения, ничего не угадывается.</p></details>
 <details><summary>Можно установить как приложение?</summary><p>Да. iPhone: «Поделиться» → «На экран „Домой“». Android: «Установить приложение» в Chrome.</p></details>
 <details><summary>Это бесплатно?</summary><p>Да. Позже появится и платная версия Pro с расширением для браузера.</p></details>
 <details><summary>Был ли аудит безопасности?</summary><p>Пока нет. Код и тесты открыты на GitHub, независимый аудит запланирован.</p></details>
-</section>
-
-<section class="web-only" id="join" aria-labelledby="h-join">
+</div>
+ </section>
+ <section class="web-only" id="join" aria-labelledby="h-join">
 <div class="card">
 <p class="eyebrow"><span class="soon">Скоро</span></p>
 <h2 class="statement" id="h-join"><span id="pricing"></span>Hushpaste Pro</h2>
@@ -152,19 +176,22 @@
 <p class="err" role="alert" hidden>Введите корректный email, чтобы попасть в список.</p>
 </form>
 <div class="ok" hidden><p class="big">Вы в списке.</p><p class="muted" style="margin-top:4px">Напишем вам, когда откроется ранний доступ.</p><a class="btn quiet" href="/kit.html">Открыть бесплатный Safety Kit</a></div>
-<p class="small">Без спама, одно письмо при запуске. <a href="/privacy.html">Конфиденциальность</a>.</p>
+<p class="small">Без спама, одно письмо при запуске. <a href="/privacy.html" target="_blank" rel="noopener">Конфиденциальность</a>.</p>
 </div>
 </div>
 </section>
 
-</main>
 
+</main>
+<dialog aria-labelledby="localDialog-label" id="localDialog"><div class="dialoghead"><h2 id="localDialog-label">Работает в вашем браузере</h2><button data-close aria-label="Закрыть"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><p>Текст и список замен хранятся в этой вкладке. Оставьте её открытой, пока не восстановите ответ.</p><p id="netm" hidden></p></dialog>
+<dialog aria-labelledby="termsDialog-label" id="termsDialog"><div class="dialoghead"><h2 id="termsDialog-label">Слова, которые нужно скрыть</h2><button data-close aria-label="Закрыть"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><label for="terms">Перечислите имена, адреса или фразы через запятую. Введите не меньше двух символов для каждого слова.</label><input id="terms" type="text" placeholder="Acme, Project Falcon, Jane Doe" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="2000"><button type="button" data-close class="primary">Готово</button></dialog>
+<dialog aria-labelledby="mapDialog-label" id="mapDialog"><div class="dialoghead"><h2 id="mapDialog-label">Посмотреть замены</h2><button data-close aria-label="Закрыть"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><div id="risk"></div><div id="map"></div></dialog>
 <footer><div class="wrap">
 <span>Hushpaste · Вставляйте смело. Без утечек.</span>
-<nav aria-label="Ссылки"><a href="/privacy.html">Конфиденциальность</a><a href="/guides/">Гайды</a><a href="/kit.html">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Связаться</a></nav>
+<nav aria-label="Ссылки"><a href="/privacy.html" target="_blank" rel="noopener">Конфиденциальность</a><a href="/guides/" target="_blank" rel="noopener">Гайды</a><a href="/kit.html" target="_blank" rel="noopener">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Связаться</a></nav>
 </div></footer>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=9d702a41"></script>
 
 <img src="https://hushpaste.goatcounter.com/count?p=/ru/&amp;t=Hushpaste%3A%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D1%8F%D0%B9%D1%82%D0%B5%20%D0%B2%20%D0%98%D0%98%20%D0%B1%D0%B5%D0%B7%20%D1%83%D1%82%D0%B5%D1%87%D0%B5%D0%BA" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0">
 </body>

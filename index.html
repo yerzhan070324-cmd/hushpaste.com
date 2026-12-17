@@ -25,9 +25,10 @@
 <meta name="twitter:title" content="Hushpaste: paste freely, leak nothing">
 <meta name="twitter:description" content="Mask secrets and personal data before they reach an AI chat. Runs in your browser.">
 <meta name="twitter:image" content="https://gethushpaste.com/og-image.png">
-<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="/home.css?v=7f757a30">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/home.css?v=9d702a41">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 24 6V13C24 19 19.5 23.5 14 26 8.5 23.5 4 19 4 13V6Z' fill='%23C8F751'/%3E%3Crect x='9' y='12' width='10' height='3' rx='1.5' fill='%230C110E'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -37,82 +38,108 @@
 <meta name="apple-mobile-web-app-title" content="Hushpaste">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body>
-
-<header class="site"><div class="wrap">
-<a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L24 6 V13 C24 19 19.5 23.5 14 26 C8.5 23.5 4 19 4 13 V6 Z"/><rect x="9" y="12" width="10" height="3" rx="1.5"/></svg>Hushpaste</a>
-<nav class="top-links" aria-label="Main">
-<a class="web-only" href="/guides/">Guides</a>
-<span class="lang" aria-label="Language"><a href="/" lang="en" aria-current="page">EN</a><a href="/ru/" lang="ru">RU</a><a href="/tr/" lang="tr">TR</a></span>
-</nav>
-</div></header>
-
-<main class="wrap" id="top">
-
-<section class="hero web-only" aria-labelledby="h-hero">
-<h1 id="h-hero">Paste into AI.<br><span class="hl">Leak nothing.</span></h1>
-<p class="lede">Hushpaste hides passwords, keys and personal data before you send text to an AI. The answer comes back with your real values.</p>
-<div class="demo" role="img" aria-label="Example: a password, an email and a phone number turn into placeholders">
-<div class="hd" aria-hidden="true"><span>Before → after</span><b class="badge">3 hidden</b></div>
-<div class="bd" aria-hidden="true">
-<div>password=<span class="sw" style="--d:0.00s"><span class="v">correct-horse</span><span class="tok">[SECRET_1]</span></span></div>
-<div><span class="sw" style="--d:0.45s"><span class="v">anna@example.com</span><span class="tok">[EMAIL_1]</span></span></div>
-<div><span class="sw" style="--d:0.90s"><span class="v">+49 151 2345 6789</span><span class="tok">[PHONE_1]</span></span></div>
+<body id="top">
+<a class="skip" href="#src">Skip to editor</a>
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="32" height="34" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1 25 5V13C25 19 20 24 14 27 8 24 3 19 3 13V5Z" fill="currentColor"/><rect x="8" y="12" width="12" height="3.7" rx="1.85" class="bar"/></svg>Hushpaste</a>
+  <nav class="nav web-only" aria-label="Menu"><a href="#how">How it works</a><a href="#detects">What it hides</a><a href="#faq">FAQ</a><a href="/guides/" target="_blank" rel="noopener">Guides</a></nav>
+  <div class="controls">
+   <details class="pop languages">
+    <summary aria-label="Language"><svg class="i i-globe" aria-hidden="true"><use href="/art/icons.svg#globe"/></svg>EN<svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></summary>
+    <div><a href="/" lang="en" aria-current="page">English<svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg></a><a href="/ru/" lang="ru">Русский</a><a href="/tr/" lang="tr">Türkçe</a></div>
+   </details>
+   <a class="github" href="https://github.com/yerzhan070324-cmd/hushpaste.com" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><svg class="i i-github" aria-hidden="true"><use href="/art/icons.svg#github"/></svg><span>GitHub</span></a>
+   <details class="pop mobile-menu web-only">
+    <summary aria-label="Menu"><svg class="i i-menu" aria-hidden="true"><use href="/art/icons.svg#menu"/></svg></summary><nav><a href="#how">How it works</a><a href="#detects">What it hides</a><a href="#faq">FAQ</a><a href="/guides/" target="_blank" rel="noopener">Guides</a></nav>
+   </details>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero web-only" aria-labelledby="h-hero">
+  <img src="/art/plane.svg" width="254" height="192" class="plane" alt="">
+  <h1 id="h-hero">Paste freely. <span>Leak nothing.</span></h1>
+  <p>Mask API keys, passwords, and personal data before pasting into AI. <br>Restore the original values in the reply.</p>
+  <img src="/art/hush.svg" width="228" height="196" class="hush" alt="">
+ </section>
+ <section id="demo" aria-label="Hushpaste">
+  <div class="toolbar">
+   <div class="switch" role="tablist" aria-label="Hushpaste">
+    <button role="tab" id="maskTab" aria-selected="true" aria-controls="maskPanel"><svg class="i i-mask" aria-hidden="true"><use href="/art/icons.svg#mask"/></svg>Mask text</button>
+    <button role="tab" id="restoreTab" aria-selected="false" aria-controls="restorePanel" tabindex="-1"><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Restore reply</button>
+   </div>
+   <button class="local" id="local" aria-label="Runs locally in your browser" aria-haspopup="dialog"><i></i><span>Runs locally in your browser</span><span>Local only</span><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg></button>
+  </div>
+  <div id="maskPanel" role="tabpanel" aria-labelledby="maskTab">
+   <div class="workspace">
+    <div class="pane left" id="sourcePanel">
+     <div class="pane-head">
+      <h3><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><label for="src">Original text</label></h3>
+      <div class="actions"><button type="button" id="btnSample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Sample</span></button><button type="button" class="trash" id="btnClear" title="Clear" aria-label="Clear"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <div class="writing">
+      <div aria-hidden="true" class="editor" id="mirror"></div>
+      <textarea class="editor" id="src" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Paste text here or drop a .txt, .log, .env or .docx file…"></textarea>
+     </div>
+     <div class="pane-foot">
+      <div class="actions">
+       <button type="button" id="btnFile"><svg class="i i-file" aria-hidden="true"><use href="/art/icons.svg#file"/></svg><span>Open file</span></button><input id="file" type="file" hidden>
+       <button type="button" id="btnTerms"><svg class="i i-add" aria-hidden="true"><use href="/art/icons.svg#add"/></svg><span>Add words</span></button>
+      </div>
+      <button class="jump" data-jump="out">See result</button>
+     </div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-checkshield" aria-hidden="true"><use href="/art/icons.svg#checkshield"/></svg>Masked text</h3>
+      <button class="count" id="mapBox" title="Review replacements" aria-haspopup="dialog"><span id="count" role="status">Hidden values</span><svg class="i i-down" aria-hidden="true"><use href="/art/icons.svg#down"/></svg></button>
+     </div>
+     <div class="out editor" id="out" tabindex="0" aria-label="Masked text" data-placeholder="Your masked text will appear here."></div>
+     <div class="pane-foot">
+      <div class="length" id="length"></div>
+      <button type="button" class="primary" id="copy1"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Copy masked text</span></button>
+     </div>
+    </div>
+   </div>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Check before sharing. Add names and addresses manually.</p>
+  </div>
+  <div id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
+   <div class="workspace">
+    <div class="pane left">
+     <div class="pane-head">
+      <h3><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><label for="reply">AI reply</label></h3>
+      <div class="actions"><button type="button" id="btnExample"><svg class="i i-sample" aria-hidden="true"><use href="/art/icons.svg#sample"/></svg><span>Sample</span></button><button type="button" class="trash" id="clearReply" title="Clear" aria-label="Clear"><svg class="i i-trash" aria-hidden="true"><use href="/art/icons.svg#trash"/></svg></button></div>
+     </div>
+     <textarea class="editor" id="reply" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-gramm="false" data-lt-active="false" placeholder="Paste the AI reply with the placeholders here…"></textarea>
+     <div class="pane-foot"><span id="keyCount" class="length"></span><button class="jump" data-jump="restored">See result</button></div>
+    </div>
+    <div class="flow" aria-hidden="true"><svg class="i i-flow" aria-hidden="true"><use href="/art/icons.svg#flow"/></svg></div>
+    <div class="pane right">
+     <div class="pane-head">
+      <h3><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg>Restored text</h3><span class="count" id="restCount" role="status"></span>
+     </div>
+     <div class="out editor" id="restored" tabindex="0" aria-label="Restored text" data-placeholder="The reply with your original values will appear here."></div>
+     <div class="pane-foot"><button type="button" class="primary" id="copy2"><svg class="i i-copy" aria-hidden="true"><use href="/art/icons.svg#copy"/></svg><svg class="i i-check" aria-hidden="true"><use href="/art/icons.svg#check"/></svg><span>Copy reply</span></button></div>
+    </div>
+   </div>
+   <p class="note"><svg class="i i-info" aria-hidden="true"><use href="/art/icons.svg#info"/></svg>Only exact matches from the original text are restored.</p>
+  </div>
+  <p id="feedback" role="status" hidden></p>
+  <div class="gochat" id="gochat"><span>Works with</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-openai" aria-hidden="true"><use href="/art/icons.svg#openai"/></svg>ChatGPT</a>
+<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><svg class="i i-claude" aria-hidden="true"><use href="/art/icons.svg#claude"/></svg>Claude</a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><svg class="i i-gemini" aria-hidden="true"><use href="/art/icons.svg#gemini"/></svg>Gemini</a>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-copilot" aria-hidden="true"><use href="/art/icons.svg#copilot"/></svg>Copilot</a>
+<a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><svg class="i i-deepseek" aria-hidden="true"><use href="/art/icons.svg#deepseek"/></svg>DeepSeek</a>
 </div>
-</div>
-<ul class="facts">
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Runs in your browser</li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M17.5 17.5H7a5 5 0 0 1-.9-9.92"/><path d="M10.6 5.1A6 6 0 0 1 18 9h.5a3.5 3.5 0 0 1 2.2 6.22"/></svg>Nothing uploaded</li>
-<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Free</li>
-</ul>
-<a class="btn" href="#demo">Try it free</a>
-</section>
-
-<section id="demo" aria-labelledby="h-tool">
-<p class="eyebrow web-only">Free tool</p>
-<h2 id="h-tool">Try it right here</h2>
-<p class="muted" style="margin-top:6px">Everything stays on this page.</p>
-
-<div class="step"><h3><span class="n" aria-hidden="true">1</span><label for="src">Paste your text</label></h3><div class="acts"><button type="button" class="mini" id="btnSample">Sample</button><button type="button" class="mini" id="btnClear">Clear</button></div></div>
-<div class="panel">
-<textarea id="src" placeholder="Paste a log, an email or a config file" spellcheck="false"></textarea>
-<p class="drophint">Or <button type="button" id="btnFile">open a file</button>. It is read in this tab only.<input type="file" id="file" hidden></p>
-</div>
-<details class="extra">
-<summary>Also hide names or companies</summary>
-<label for="terms">Words to hide, separated by commas</label>
-<input id="terms" type="text" placeholder="Acme Bank, Project Falcon, Jane Doe" autocomplete="off">
-</details>
-
-<div class="step"><h3><span class="n" aria-hidden="true">2</span>Copy the safe version</h3><span class="meta" id="count">0 items</span></div>
-<div class="out" id="out" aria-live="polite"></div>
-<div class="risk" id="risk" role="status" aria-live="polite"></div>
-<p class="note">Names and addresses aren't found automatically. Add them in step 1 and check the text before you send it.</p>
-<button type="button" class="btn" id="copy1">Copy safe text</button>
-<div class="gochat" id="gochat" hidden><span class="t">Paste it into</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a><span class="gn">Opens in a new tab. Keep this one open.</span></div>
-<p class="netm" id="netm" role="status" hidden></p>
-<details class="map" id="mapBox" hidden>
-<summary>What was hidden (kept only in this tab)</summary>
-<div id="map"></div>
-</details>
-
-<div class="step"><h3><span class="n" aria-hidden="true">3</span><label for="reply">Paste the AI's answer</label></h3><div class="acts"><button type="button" class="mini" id="btnExample">Example</button></div></div>
-<textarea id="reply" placeholder="Paste the AI's answer here" spellcheck="false" style="min-height:120px"></textarea>
-<div class="step"><h3>Answer with real values</h3><span class="meta" id="restCount">0 values restored</span></div>
-<div class="out" id="restored" aria-live="polite"></div>
-<button type="button" class="btn quiet" id="copy2" style="margin-top:12px">Copy answer</button>
-</section>
-
-<section class="web-only" aria-labelledby="h-why">
-<p class="eyebrow">Why</p>
-<h2 class="statement" id="h-why">Anything you paste into AI is stored on <span class="hl">someone else's server.</span></h2>
-<p class="body">Hushpaste keeps your secrets out of it. Everything runs in your browser, nothing is uploaded, and the originals vanish when you close the tab. <a href="https://github.com/yerzhan070324-cmd/hushpaste.com">The code is on GitHub</a>.</p>
-</section>
-
-<section class="web-only" id="detects" aria-labelledby="h-det">
-<p class="eyebrow">What it hides</p>
-<h2 class="statement" id="h-det">It knows what a secret looks like.</h2>
-<ul class="chips">
+ </section>
+ <section class="web-only info-sec" id="how">
+  <h2>How it works</h2><div class="lessons"><article><svg class="i i-doc" aria-hidden="true"><use href="/art/icons.svg#doc"/></svg><h3>Paste or open a file</h3><p>Use a message, a log or a Word document. Add names or project terms you want to hide.</p></article><article><svg class="i i-chat" aria-hidden="true"><use href="/art/icons.svg#chat"/></svg><h3>Copy to your AI chat</h3><p>Check the highlighted replacements, then copy the masked text to your chat. Keep this tab open.</p></article><article><svg class="i i-restore" aria-hidden="true"><use href="/art/icons.svg#restore"/></svg><h3>Restore the reply</h3><p>Choose “Restore reply” and paste the answer. Hushpaste replaces each unchanged placeholder with its original value.</p></article></div>
+  <a class="btn" href="#demo">Try Hushpaste</a>
+ </section>
+ <section class="web-only split info-sec" id="detects">
+  <div><h2>What it hides</h2><p>Hushpaste checks common patterns and verifies check digits for cards, IBANs and selected IDs. It can miss unusual formats. Review your text before sharing.</p></div><ul class="chips">
 <li>API keys</li>
 <li>Tokens</li>
 <li>Passwords</li>
@@ -127,19 +154,16 @@
 <li class="id">TR · TC Kimlik</li>
 <li class="id">RU · SNILS / INN</li>
 </ul>
-<p class="muted small-note">Cards, IBANs and ID numbers are checked with their official check digits, so ordinary numbers stay untouched.</p>
-</section>
-
-<section class="web-only faq" id="faq" aria-labelledby="h-faq">
-<h2 id="h-faq">Questions</h2>
-<details><summary>Can you see my data?</summary><p>No. Everything happens in your browser. There is no Hushpaste server in the path.</p></details>
+ </section>
+ <section class="web-only split info-sec faq" id="faq">
+  <h2>Common questions</h2><div><details><summary>Can you see my data?</summary><p>No. Everything happens in your browser. There is no Hushpaste server in the path.</p></details>
 <details><summary>What if the AI changes a placeholder?</summary><p>It stays as it is. Only exact matches are restored, nothing is guessed.</p></details>
 <details><summary>Can I install it as an app?</summary><p>Yes. iPhone: Share → Add to Home Screen. Android: Install app in Chrome.</p></details>
 <details><summary>Is it free?</summary><p>Yes. Later there will also be a paid Pro version with a browser extension.</p></details>
 <details><summary>Has it been audited?</summary><p>Not yet. The code and tests are public on GitHub, and an independent audit is planned.</p></details>
-</section>
-
-<section class="web-only" id="join" aria-labelledby="h-join">
+</div>
+ </section>
+ <section class="web-only" id="join" aria-labelledby="h-join">
 <div class="card">
 <p class="eyebrow"><span class="soon">Coming soon</span></p>
 <h2 class="statement" id="h-join"><span id="pricing"></span>Hushpaste Pro</h2>
@@ -152,19 +176,22 @@
 <p class="err" role="alert" hidden>Enter a valid email to join the waitlist.</p>
 </form>
 <div class="ok" hidden><p class="big">You're on the list.</p><p class="muted" style="margin-top:4px">We'll email you when early access opens.</p><a class="btn quiet" href="/kit.html">Open your free Safety Kit</a></div>
-<p class="small">No spam, one email at launch. <a href="/privacy.html">Privacy</a>.</p>
+<p class="small">No spam, one email at launch. <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>.</p>
 </div>
 </div>
 </section>
 
-</main>
 
+</main>
+<dialog aria-labelledby="localDialog-label" id="localDialog"><div class="dialoghead"><h2 id="localDialog-label">Runs locally in your browser</h2><button data-close aria-label="Close"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><p>Your text and the list of replacements stay in this tab. Keep it open until you restore the reply.</p><p id="netm" hidden></p></dialog>
+<dialog aria-labelledby="termsDialog-label" id="termsDialog"><div class="dialoghead"><h2 id="termsDialog-label">Words to hide</h2><button data-close aria-label="Close"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><label for="terms">Separate names, addresses or phrases with commas. Use at least two characters per entry.</label><input id="terms" type="text" placeholder="Acme, Project Falcon, Jane Doe" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="2000"><button type="button" data-close class="primary">Done</button></dialog>
+<dialog aria-labelledby="mapDialog-label" id="mapDialog"><div class="dialoghead"><h2 id="mapDialog-label">Review replacements</h2><button data-close aria-label="Close"><svg class="i i-close" aria-hidden="true"><use href="/art/icons.svg#close"/></svg></button></div><div id="risk"></div><div id="map"></div></dialog>
 <footer><div class="wrap">
 <span>Hushpaste · Paste freely. Leak nothing.</span>
-<nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/guides/">Guides</a><a href="/kit.html">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Contact</a></nav>
+<nav aria-label="Footer"><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/guides/" target="_blank" rel="noopener">Guides</a><a href="/kit.html" target="_blank" rel="noopener">Safety Kit</a><a href="https://github.com/yerzhan070324-cmd/hushpaste.com">GitHub</a><a href="mailto:hello@gethushpaste.com">Contact</a></nav>
 </div></footer>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=9d702a41"></script>
 
 <img src="https://hushpaste.goatcounter.com/count?p=/&amp;t=Hushpaste%3A%20paste%20freely%2C%20leak%20nothing" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0">
 </body>

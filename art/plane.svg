@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 192" fill="none">
+ <style>@media(prefers-color-scheme:dark){.ink{color:#e7ece6}}</style>
+ <g class="ink" color="#171817" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 172c42 16 92-22 78-47-9-17-34-2-22 15 17 25 63-5 72-32" stroke-width="2.6" stroke-dasharray="6 7.7"/>
+  <path d="m65 46 13 8m-19 9 10 2m22-23-5-12M211 119l10-12m-5 21 12-6" stroke-width="3"/>
+  <path d="M159 148q12-2 13-16 2 14 12 16-11 2-12 15-2-13-13-15ZM27 86q8-1 10-12 2 10 10 12-9 2-10 12-2-10-10-12Z" fill="currentColor" stroke-width="1.7"/>
+  <path d="M148 20v14m-7-7h14" stroke-width="2.7"/>
+ </g>
+ <g stroke="#121411" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M128 91l8 37 27-25 58-82Z" fill="#151713"/>
+  <path d="M148 96l-12 32 30-25 55-82Z" fill="#ecffba"/>
+  <path d="M221 21 80 74l47 15L221 21Z" fill="#d7ff78"/>
+  <path d="M221 21 146 94l42 28 33-101Z" fill="#bcfa3b"/>
+  <path d="m221 21-94 68 9 39 10-34Z" fill="#1b1d18"/>
+  <path d="M184 112l8-22m-87-14 25-10" stroke-width="2.3"/>
+  <path d="M144 100l-6 12m10-16-9 19m13-17-6 12" stroke="#151713" stroke-width="1.6"/>
+  <path d="m157 90 49-52M97 73l64-24" stroke-width="2.4" stroke="white"/>
+ </g>
+</svg>

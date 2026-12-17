@@ -2,8 +2,6 @@
 var LANG = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
 var I18N = {
   en: {
-    items: function (n) { return n === 1 ? '1 item' : n + ' items'; },
-    restored: function (n) { return n === 1 ? '1 value restored' : n + ' values restored'; },
     tooLong: function (max) { return 'This text is longer than ' + max + ' characters, so nothing was processed. Split it into smaller parts.'; },
     notProcessed: 'not processed',
     fileUnsupported: 'This file can’t be read. Use a Word (.docx) or UTF-8 text file. PDF isn’t supported yet.',
@@ -11,7 +9,6 @@ var I18N = {
     high: 'HIGH RISK · DO NOT PASTE UNMASKED', medium: 'PERSONAL DATA FOUND', none: 'NOTHING SENSITIVE DETECTED',
     copied: 'Copied',
     exampleReply: function (a, b) { return 'I would rotate ' + a + ' first, then check whether ' + b + ' appears in older logs or tickets.'; },
-    nothingMasked: 'Nothing was masked, so there is nothing to restore.',
     netZero: 'Network check: 0 requests since this page loaded. Your text has not left this tab.',
     netSome: function (n) { return 'Network check: ' + n + (n === 1 ? ' request' : ' requests') + ' since this page loaded. Only the waitlist form is allowed to send.'; },
     netHow: 'Verify it: developer tools → Network',
@@ -20,11 +17,9 @@ var I18N = {
     joining: 'Joining…',
     saveFailed: 'Sorry, your email was not saved. Please try again in a minute.',
     saveFailedHtml: 'The form did not go through. Write to <a href="mailto:hello@gethushpaste.com?subject=Waitlist">hello@gethushpaste.com</a> and I will add you by hand.',
-    sample: 'ERROR 500 in billing-worker\nDB_HOST=10.24.3.17\nDB_PASSWORD=correct-horse-battery\nSTRIPE_KEY=sk-live-4f9a8c1d2e7b3a60f5d9c8e1\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\n\nCustomer anna.keller@example.com called from +49 151 2345 6789.\nRefund to IBAN DE89370400440532013000, please check why it failed.'
+    sample: "Why did this API request fail?\n\nEmail: alex@example.com\nAPI key: sk-test-8d7f3c2a1b0e\nIP address: 192.168.1.42\nPhone: +1 415 555 0142"
   },
   ru: {
-    items: function (n) { var m10 = n % 10, m100 = n % 100; return n + (m10 === 1 && m100 !== 11 ? ' совпадение' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? ' совпадения' : ' совпадений'); },
-    restored: function (n) { return 'восстановлено: ' + n; },
     tooLong: function (max) { return 'Текст длиннее ' + max + ' символов, поэтому он не обработан. Разбейте его на части.'; },
     notProcessed: 'не обработано',
     fileUnsupported: 'Этот файл не читается. Используйте Word (.docx) или текстовый файл UTF-8. PDF пока не поддерживается.',
@@ -32,7 +27,6 @@ var I18N = {
     high: 'ВЫСОКИЙ РИСК · НЕ ВСТАВЛЯЙТЕ БЕЗ МАСКИРОВКИ', medium: 'НАЙДЕНЫ ЛИЧНЫЕ ДАННЫЕ', none: 'НИЧЕГО ЧУВСТВИТЕЛЬНОГО НЕ НАЙДЕНО',
     copied: 'Скопировано',
     exampleReply: function (a, b) { return 'Сначала я бы заменил ' + a + ', а потом проверил, не встречается ли ' + b + ' в старых логах и заявках.'; },
-    nothingMasked: 'Ничего не замаскировано, восстанавливать нечего.',
     labels: { 'Private key': 'Приватный ключ', 'Database URL': 'URL базы данных', 'API key': 'API-ключ', 'AWS key': 'Ключ AWS', 'Google key': 'Ключ Google', 'Slack token': 'Токен Slack', 'GitHub token': 'Токен GitHub', 'SendGrid key': 'Ключ SendGrid', 'npm token': 'Токен npm', 'Bearer token': 'Bearer-токен', 'Secret in URL': 'Секрет в URL', 'Password': 'Пароль', 'Phone': 'Телефон', 'Card number': 'Номер карты', 'IIN': 'ИИН', 'IP address': 'IP-адрес', 'Your words': 'Ваши слова', 'SNILS': 'СНИЛС', 'INN': 'ИНН', 'Passport': 'Паспорт' },
     netZero: 'Проверка сети: 0 запросов с момента загрузки страницы. Ваш текст не покидал эту вкладку.',
     netSome: function (n) { return 'Проверка сети: запросов с момента загрузки страницы: ' + n + '. Отправлять данные разрешено только форме листа ожидания.'; },
@@ -42,11 +36,9 @@ var I18N = {
     joining: 'Отправляем…',
     saveFailed: 'Не удалось сохранить email. Попробуйте ещё раз через минуту.',
     saveFailedHtml: 'Форма не сработала. Напишите на <a href="mailto:hello@gethushpaste.com?subject=Waitlist">hello@gethushpaste.com</a> — добавлю вас вручную.',
-    sample: 'ОШИБКА 500 в billing-worker\nDB_HOST=10.24.3.17\nDB_PASSWORD=correct-horse-battery\nSTRIPE_KEY=sk-live-4f9a8c1d2e7b3a60f5d9c8e1\n\nКлиент: aigerim.n@example.kz, тел. 8 (701) 234-56-78, ИИН 040312500125.\nВерните деньги на IBAN KZ86125KZT5004100100, платёж не прошёл.'
+    sample: "Почему не проходит запрос к API?\n\nПочта: alex@example.com\nКлюч API: sk-test-8d7f3c2a1b0e\nIP-адрес: 192.168.1.42\nТелефон: +1 415 555 0142"
   },
   tr: {
-    items: function (n) { return n + ' öğe'; },
-    restored: function (n) { return n + ' değer geri yüklendi'; },
     tooLong: function (max) { return 'Bu metin ' + max + ' karakterden uzun, bu yüzden işlenmedi. Daha küçük parçalara bölün.'; },
     notProcessed: 'işlenmedi',
     fileUnsupported: 'Bu dosya okunamıyor. Word (.docx) veya UTF-8 metin dosyası kullanın. PDF henüz desteklenmiyor.',
@@ -54,7 +46,6 @@ var I18N = {
     high: 'YÜKSEK RİSK · MASKELEMEDEN YAPIŞTIRMAYIN', medium: 'KİŞİSEL VERİ BULUNDU', none: 'HASSAS BİR ŞEY BULUNMADI',
     copied: 'Kopyalandı',
     exampleReply: function (a, b) { return 'Önce ' + a + ' değerini yenilerdim, sonra ' + b + ' eski kayıtlarda veya taleplerde geçiyor mu diye bakardım.'; },
-    nothingMasked: 'Hiçbir şey maskelenmedi, geri yüklenecek bir şey yok.',
     labels: { 'Private key': 'Özel anahtar', 'Database URL': 'Veritabanı URL', 'API key': 'API anahtarı', 'AWS key': 'AWS anahtarı', 'Google key': 'Google anahtarı', 'Slack token': 'Slack token', 'GitHub token': 'GitHub token', 'SendGrid key': 'SendGrid anahtarı', 'npm token': 'npm token', 'Secret in URL': 'URL’de sır', 'Password': 'Parola', 'Email': 'E-posta', 'Phone': 'Telefon', 'Card number': 'Kart numarası', 'IIN': 'IIN', 'IP address': 'IP adresi', 'Your words': 'Sizin kelimeleriniz', 'Passport': 'Pasaport' },
     netZero: 'Ağ kontrolü: sayfa yüklendiğinden beri 0 istek. Metniniz bu sekmeden çıkmadı.',
     netSome: function (n) { return 'Ağ kontrolü: sayfa yüklendiğinden beri ' + n + ' istek. Yalnızca bekleme listesi formunun veri göndermesine izin verilir.'; },
@@ -64,7 +55,7 @@ var I18N = {
     joining: 'Gönderiliyor…',
     saveFailed: 'E-postanız kaydedilemedi. Lütfen bir dakika sonra tekrar deneyin.',
     saveFailedHtml: 'Form gönderilemedi. <a href="mailto:hello@gethushpaste.com?subject=Waitlist">hello@gethushpaste.com</a> adresine yazın, sizi elle ekleyeyim.',
-    sample: 'HATA 500: billing-worker\nDB_HOST=10.24.3.17\nDB_PASSWORD=correct-horse-battery\nSTRIPE_KEY=sk-live-4f9a8c1d2e7b3a60f5d9c8e1\n\nMüşteri: ayse.yilmaz@example.com.tr, tel 0532 123 45 67, TC 10000000146.\nİadeyi TR330006100519786457841326 IBAN\'ına yapın, ödeme başarısız oldu.'
+    sample: "Bu API isteği neden başarısız oldu?\n\nE-posta: alex@example.com\nAPI anahtarı: sk-test-8d7f3c2a1b0e\nIP adresi: 192.168.1.42\nTelefon: +1 415 555 0142"
   }
 };
 var T = I18N[LANG] || I18N.en;
@@ -187,9 +178,10 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     var existing = Object.create(null);
     (text.match(PH_RE) || []).forEach(function (p) { existing[p] = true; });
 
-    var counters = {}, map = {}, order = [], html = '', plain = '', pos = 0;
+    var counters = {}, map = {}, order = [], raw = '', html = '', plain = '', pos = 0;
     acc.forEach(function (f) {
       var gap = text.slice(pos, f.start);
+      raw += esc(gap) + '<span class="raw">' + esc(f.value) + '</span>';
       html += esc(gap); plain += gap;
       var norm = (f.type === 'EMAIL' || f.type === 'CUSTOM') ? f.value.toLowerCase() : f.value;
       var key = f.type + '|' + norm;
@@ -206,40 +198,110 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
     });
     var tail = text.slice(pos);
     html += esc(tail); plain += tail;
-    return { html: html, plain: plain, count: acc.length, tokens: order };
+    return { html: html, plain: plain, count: acc.length, tokens: order, raw: raw + esc(tail) };
   }
 
-  function render() {
-    var tooLong = src.value.length > MAX_CHARS || reply.value.length > MAX_CHARS;
-    $('copy1').disabled = tooLong; $('copy2').disabled = tooLong;
-    if (tooLong) {
-      cur = { tokens: [], masked: '' }; restoredText = '';
-      $('out').textContent = T.tooLong(MAX_CHARS.toLocaleString('en-US'));
-      $('count').textContent = T.notProcessed;
-      $('map').textContent = ''; $('mapBox').hidden = true; $('gochat').hidden = true;
-      $('risk').textContent = '';
-      $('restored').textContent = ''; $('restCount').textContent = T.restored(0);
-      return;
+  // The same pass supplies the output and the non-editable highlight layer.
+  var timer, noticeTimer, fileVersion = 0;
+  var mirror = $('mirror'), sampleShowing = true;
+  var copyButton = $('copy1'), replyButton = $('copy2');
+  var ui = {
+    en: {
+      count: n => n + ' hidden', restored: n => n + ' restored', length: n => n + (n === 1 ? ' character' : ' characters'),
+      noCopy: 'Select the result and copy it manually.', ready: n => n + (n === 1 ? ' original available' : ' originals available'),
+      none: 'Mask some text first to create replacements.', example: (a,b) => 'Check whether ' + a + ' has access from ' + b + '.',
+      update: 'The source changed. Clear this reply to use the new replacements.',
+      file: 'Opened in this tab', loading: 'Reading file…',
+      change: 'Changing languages will clear your text and replacements. Continue?'
+    },
+    ru: {
+      count: n => 'Скрыто ' + n, restored: n => 'Возвращено ' + n, length: n => 'Символов ' + n,
+      noCopy: 'Выделите результат и скопируйте вручную.', ready: n => 'Доступно замен — ' + n,
+      none: 'Сначала скройте данные в исходном тексте.', example: (a,b) => 'Проверьте, есть ли у ' + a + ' доступ с адреса ' + b + '.',
+      update: 'Исходный текст изменён. Очистите ответ, чтобы применить новые замены.',
+      file: 'Файл открыт в этой вкладке', loading: 'Читаем файл…',
+      change: 'При смене языка текст и замены удалятся. Продолжить?'
+    },
+    tr: {
+      count: n => n + ' gizli', restored: n => n + ' geri yüklendi', length: n => n + ' karakter',
+      noCopy: 'Sonucu seçip elle kopyala.', ready: n => n + ' orijinal değer var',
+      none: 'Önce orijinal metindeki verileri gizle.', example: (a,b) => a + ' hesabının ' + b + ' adresinden erişimi olup olmadığını kontrol et.',
+      update: 'Kaynak değişti. Yeni değerleri kullanmak için yanıtı temizle.',
+      file: 'Dosya bu sekmede açıldı', loading: 'Dosya okunuyor…',
+      change: 'Dil değişince metin ve değişiklikler silinecek. Devam edilsin mi?'
     }
-    var a = analyze(src.value, terms.value);
-    cur = { tokens: a.tokens, masked: a.plain };
-    $('out').innerHTML = a.html;
-    $('count').textContent = T.items(a.count);
-    var rows = '';
-    a.tokens.forEach(function (t) { rows += '<div class="r"><span>' + esc(t.ph) + '</span><span>' + esc(t.orig) + '</span></div>'; });
-    $('map').innerHTML = rows;
-    $('mapBox').hidden = !a.tokens.length;
-    $('gochat').hidden = !a.tokens.length;
-    renderRisk(a.tokens);
-    var lookup = Object.create(null), hits = 0;
-    a.tokens.forEach(function (t) { lookup[t.ph] = t.orig; });
-    var r = reply.value.replace(PH_RE, function (m) {
-      if (m in lookup) { hits++; return lookup[m]; }
-      return m;
+  }[LANG];
+  var replyMap = null;
+  function notice(text) {
+    clearTimeout(noticeTimer);
+    $('feedback').textContent = text;
+    $('feedback').hidden = false;
+    noticeTimer = setTimeout(function () { $('feedback').hidden = true; }, 3500);
+  }
+
+  function restoreWithMap(value, tokens) {
+    var lookup = new Map(tokens.map(t => [t.ph, t.orig]));
+    var hits = 0;
+    var text = value.replace(PH_RE, function (ph) {
+      if (!lookup.has(ph)) return ph;
+      hits++;
+      return lookup.get(ph);
     });
-    restoredText = r;
-    $('restored').textContent = r;
-    $('restCount').textContent = T.restored(hits);
+    return { text, hits };
+  }
+
+  function renderReply() {
+    // Keep an existing reply tied to its original set of values while a new prompt is edited.
+    if (!reply.value) replyMap = null;
+    else if (!replyMap && cur.tokens.length) replyMap = cur.tokens;
+    var originals = replyMap || cur.tokens;
+    var tooLong = reply.value.length > MAX_CHARS;
+    var result = restoreWithMap(tooLong ? '' : reply.value, originals);
+    restoredText = result.text;
+    $('restored').textContent = tooLong ? T.tooLong(MAX_CHARS) : restoredText;
+    $('restCount').textContent = tooLong ? T.notProcessed : ui.restored(result.hits);
+    $('restCount').classList.toggle('idle', !result.hits);
+    $('keyCount').textContent = replyMap && replyMap !== cur.tokens ? ui.update :
+      (originals.length ? ui.ready(originals.length) : ui.none);
+    replyButton.disabled = !restoredText.trim();
+    $('btnExample').disabled = !cur.tokens.length;
+    $('clearReply').disabled = !reply.value;
+  }
+
+  function alignMirror() {
+    if (!src.clientWidth) return;
+    mirror.style.width = src.clientWidth + 'px';
+    mirror.scrollTop = src.scrollTop;
+    mirror.scrollLeft = src.scrollLeft;
+  }
+
+  function render(error) {
+    clearTimeout(timer);
+    var text = src.value;
+    if (text.length > MAX_CHARS) error = T.tooLong(MAX_CHARS.toLocaleString());
+    var a = error ? {tokens: [], plain: '', count: 0, raw: '', html: ''} : analyze(text, terms.value);
+    cur = { tokens: a.tokens, masked: a.plain };
+    $('out').innerHTML = error ? esc(error) : a.html;
+    $('out').classList.toggle('err', !!error);
+    $('count').textContent = error ? T.notProcessed : ui.count(a.count);
+    $('mapBox').disabled = !a.count;
+    $('length').textContent = ui.length(a.plain.length.toLocaleString(LANG));
+    copyButton.disabled = !a.plain.trim();
+    $('btnClear').disabled = !text && !error && !terms.value && !reply.value;
+    var n = terms.value.split(',').filter(t => t.trim().length > 1).length;
+    if (!$('btnTerms').dataset.label) $('btnTerms').dataset.label = $('btnTerms').textContent;
+    $('btnTerms').querySelector('span').textContent = $('btnTerms').dataset.label + (n ? ' (' + n + ')' : '');
+    mirror.innerHTML = a.raw + '\n';
+    alignMirror();
+    $('map').replaceChildren();
+    renderReply();
+  }
+
+  function openMap() {
+    renderRisk(cur.tokens);
+    $('map').innerHTML = cur.tokens.map(t => '<div class="r"><span>' + esc(t.ph) +
+      '</span><span>' + esc(t.orig) + '</span></div>').join('');
+    $('mapDialog').showModal();
   }
 
   function renderRisk(tokens) {
@@ -312,67 +374,177 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
   }
 
   // ---- open or drop a file (read locally, never uploaded) ----
+  // ---- interactive editor ----
   function loadFile(file) {
     if (!file) return;
-    if (file.size > MAX_CHARS * 4) { showFileError(T.fileTooLarge); return; }
+    var version = ++fileVersion;
+    if (file.size > MAX_CHARS * 4) {
+      render(T.fileTooLarge);
+      notice(T.fileTooLarge);
+      return;
+    }
+    copyButton.disabled = true;
+    notice(ui.loading);
     file.arrayBuffer().then(fileText).then(function (text) {
-      src.value = text; render();
-    }).catch(function () { showFileError(T.fileUnsupported); });
+      if (version !== fileVersion) return;
+      if (!text.trim()) throw new Error('empty');
+      setSource(text, false);
+      notice(text.length > MAX_CHARS ? T.tooLong(MAX_CHARS) : ui.file);
+    }).catch(function () {
+      if (version !== fileVersion) return;
+      // A failed import must never leave a stale result ready to copy.
+      render(T.fileUnsupported);
+      notice(T.fileUnsupported);
+    });
   }
-  // Clear both boxes first, so unread file bytes are never shown as a "safe version".
-  function showFileError(msg) { src.value = ''; render(); $('out').textContent = msg; }
-  $('btnFile').addEventListener('click', function () { $('file').click(); });
-  $('file').addEventListener('change', function () { loadFile(this.files && this.files[0]); this.value = ''; });
-  var srcPanel = src.parentNode;
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    srcPanel.addEventListener(ev, function (e) { e.preventDefault(); srcPanel.classList.add('drag'); });
-  });
-  ['dragleave', 'drop'].forEach(function (ev) {
-    srcPanel.addEventListener(ev, function (e) { e.preventDefault(); if (ev === 'drop' || !srcPanel.contains(e.relatedTarget)) srcPanel.classList.remove('drag'); });
-  });
-  srcPanel.addEventListener('drop', function (e) { loadFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
 
-  var timer = null;
+  function setSource(text, sample) {
+    ++fileVersion;
+    sampleShowing = sample;
+    src.value = text;
+    src.scrollTop = 0;
+    reply.value = '';
+    $('out').scrollTop = 0;
+    render();
+  }
+  $('btnFile').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', function () { loadFile(this.files[0]); this.value = ''; });
+  var srcPanel = $('sourcePanel');
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (event) {
+    srcPanel.addEventListener(event, function (e) {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      if (event === 'dragleave' && srcPanel.contains(e.relatedTarget)) return;
+      srcPanel.classList.toggle('drag', event === 'dragenter' || event === 'dragover');
+      if (event === 'drop') loadFile(e.dataTransfer.files[0]);
+    });
+  });
+
   function schedule() {
-    if (src.value.length > 20000 || reply.value.length > 20000) { clearTimeout(timer); timer = setTimeout(render, 150); }
-    else render();
+    ++fileVersion;
+    clearTimeout(timer);
+    if (src.value.length < 20000) return render();
+    copyButton.disabled = replyButton.disabled = $('mapBox').disabled = true;
+    mirror.textContent = '';
+    $('out').textContent = '';
+    timer = setTimeout(render, 150);
   }
-
-  function copy(text, btn, label) {
-    function done() { btn.textContent = T.copied; setTimeout(function () { btn.textContent = label; }, 1500); }
+  function copy(text, button) {
+    if (!text || button.disabled) return;
+    var label = button.querySelector('span');
+    if (!button.dataset.normal) button.dataset.normal = label.textContent;
+    function done() {
+      clearTimeout(button.reset);
+      button.classList.add('copied');
+      label.textContent = T.copied;
+      button.reset = setTimeout(function () {
+        button.classList.remove('copied');
+        label.textContent = button.dataset.normal;
+      }, 1600);
+    }
     function fallback() {
+      var field = document.createElement('textarea');
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      field.value = text;
+      document.body.append(field);
       try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        done();
-      } catch (e) {}
+        field.select();
+        if (document.execCommand('copy')) done();
+        else notice(ui.noCopy);
+      } catch { notice(ui.noCopy); }
+      finally { field.remove(); button.focus({ preventScroll: true }); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();
   }
 
-  src.value = SAMPLE;
-  src.addEventListener('input', schedule);
-  reply.addEventListener('input', schedule);
+  function showTab(tab, navigate) {
+    ['mask', 'restore'].forEach(function (mode) {
+      var active = mode === tab, btn = $(mode + 'Tab');
+      btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
+      $(mode + 'Panel').hidden = !active;
+      if (active && navigate) btn.focus();
+    });
+    if (tab === 'mask') alignMirror();
+  }
+  ['mask','restore'].forEach(function (name) {
+    var btn = $(name + 'Tab');
+    btn.addEventListener('click', () => showTab(name));
+    btn.addEventListener('keydown', function (e) {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      showTab(e.key === 'Home' ? 'mask' : e.key === 'End' ? 'restore' :
+        name === 'mask' ? 'restore' : 'mask', true);
+    });
+  });
+  document.querySelectorAll('[data-jump]').forEach(button => {
+    button.addEventListener('click', function () {
+      var el = $(this.dataset.jump);
+      el.focus({ preventScroll: true });
+      el.parentNode.scrollIntoView({ block: 'center' });
+    });
+  });
+  document.querySelectorAll('a[href="#demo"], .skip').forEach(a => a.addEventListener('click', () => showTab('mask')));
+  $('mapBox').addEventListener('click', openMap);
+  $('mapDialog').addEventListener('close', () => $('map').replaceChildren());
+  $('btnTerms').addEventListener('click', () => { $('termsDialog').showModal(); terms.focus(); });
+  $('local').addEventListener('click', () => $('localDialog').showModal());
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => btn.closest('dialog').close()));
+  terms.addEventListener('keydown', e => { if (e.key === 'Enter') $('termsDialog').close(); });
+  document.querySelectorAll('dialog').forEach(box => {
+    box.addEventListener('click', function (e) {
+      if (e.target !== box) return;
+      var rect = box.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) box.close();
+    });
+  });
+  var menus = document.querySelectorAll('.pop');
+  document.addEventListener('click', function (e) {
+    menus.forEach(menu => { if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') menus.forEach(function (menu) {
+      if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  });
+  document.querySelectorAll('.languages a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.lang === LANG || (((!sampleShowing && src.value) || terms.value || reply.value) && !window.confirm(ui.change))) e.preventDefault();
+    });
+  });
+
+  src.addEventListener('input', () => { sampleShowing = false; schedule(); });
+  src.addEventListener('paste', () => { if (sampleShowing) src.select(); });
+  src.addEventListener('focus', () => { if (sampleShowing) src.select(); });
+  src.addEventListener('mouseup', e => { if (sampleShowing && src.selectionStart === src.selectionEnd) { src.select(); e.preventDefault(); } });
+  src.addEventListener('scroll', alignMirror);
+  window.addEventListener('resize', alignMirror);
+  if (document.fonts) document.fonts.ready.then(alignMirror);
   terms.addEventListener('input', schedule);
-  $('btnSample').addEventListener('click', function () { src.value = SAMPLE; render(); });
-  $('btnClear').addEventListener('click', function () { src.value = ''; reply.value = ''; render(); });
+  reply.addEventListener('input', renderReply);
+  $('btnSample').addEventListener('click', () => setSource(SAMPLE, true));
+  $('btnClear').addEventListener('click', function () {
+    terms.value = '';
+    setSource('', false);
+    src.focus({ preventScroll: true });
+  });
+  $('clearReply').addEventListener('click', function () {
+    reply.value = '';
+    renderReply();
+    reply.focus({ preventScroll: true });
+  });
   $('btnExample').addEventListener('click', function () {
     var t = cur.tokens;
-    reply.value = t.length
-      ? T.exampleReply(t[0].ph, (t[1] || t[0]).ph)
-      : T.nothingMasked;
-    render();
+    if (!t.length) return;
+    replyMap = null;
+    var ip = t.find(item => item.type === 'IP_ADDRESS');
+    reply.value = ip && t[0].type === 'EMAIL' ? ui.example(t[0].ph, ip.ph) : T.exampleReply(t[0].ph, (t[1] || t[0]).ph);
+    renderReply();
   });
-  // each button returns to its own label (in the page's language) after showing "Copied"
-  function labelOf(btn) {
-    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
-    return btn.getAttribute('data-label');
-  }
-  $('copy1').addEventListener('click', function () { copy(cur.masked, this, labelOf(this)); });
-  $('copy2').addEventListener('click', function () { copy(restoredText, this, labelOf(this)); });
-  render();
+  copyButton.addEventListener('click', () => copy(cur.masked, copyButton));
+  replyButton.addEventListener('click', () => copy(restoredText, replyButton));
+  setSource(SAMPLE, true);
 
   // ---- plan picker ----
   var PLAN_LABELS = T.plans;
@@ -430,70 +602,6 @@ var WAITLIST_URL = (function () { var m = document.querySelector('meta[name="wai
         if (res.ok) showOk(); else fail();
       }).catch(function () { clearTimeout(to); fail(); });
     });
-  });
-})();
-
-// ---- Motion: scroll reveal, count-up, spotlight, progress, sticky header ----
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-
-  all('.cat, .box, .step, .cc, .price').forEach(function (el) {
-    el.classList.add('spot');
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  var header = document.querySelector('header.site');
-  var bar = document.createElement('div');
-  bar.className = 'progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  var ticking = false;
-  function onScroll() {
-    ticking = false;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
-    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-
-  if (reduce || !('IntersectionObserver' in window)) return;
-
-  function countUp(el) {
-    var m = /^(\D*)(\d+)$/.exec(el.textContent.trim());
-    if (!m || +m[2] < 2) return;
-    var end = +m[2], start = null;
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min(1, (t - start) / 1200);
-      el.textContent = m[1] + Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  document.documentElement.classList.add('js');
-  var targets = all('main section h2, main section .eyebrow, .stats > div, .row > *, .grid > *, .local > *, .chips > span, .kit, .tblw, .team > div, .faq, .panels, .terms');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var el = en.target;
-      el.classList.add('in');
-      io.unobserve(el);
-      if (el.parentNode && el.parentNode.classList.contains('stats')) countUp(el.querySelector('b'));
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  targets.forEach(function (el) {
-    var sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
-    el.classList.add('rv');
-    el.style.transitionDelay = Math.min(sibs, 6) * 70 + 'ms';
-    el.addEventListener('transitionend', function () { el.style.transitionDelay = ''; }, { once: true });
-    io.observe(el);
   });
 })();
 

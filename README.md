@@ -37,15 +37,15 @@ cd hushpaste.com
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. Opening `index.html` straight from the filesystem also works, but the Content-Security-Policy behaves more like production when it is served over HTTP.
+Then open <http://localhost:8000>. Use the local server so that the site-root links and SVG icons work as on GitHub Pages.
 
 ## Tests
 
 ```bash
-node --test tests/
+node --test
 ```
 
-37 tests. They load the detection core out of `app.js` in a `vm` sandbox without the page UI, check every rule and validator, and assert the privacy guarantees the pages make — so a change that quietly weakens the CSP or contradicts the privacy notice fails CI. Runs on every push to `main` via [`.github/workflows/test.yml`](.github/workflows/test.yml).
+The tests load the detection core out of `app.js` in a `vm` sandbox without the page UI, check every rule and validator, and assert the privacy guarantees the pages make — so a change that quietly weakens the CSP or contradicts the privacy notice fails CI. Runs on every push to `main` via [`.github/workflows/test.yml`](.github/workflows/test.yml).
 
 ## Layout
 
@@ -53,9 +53,11 @@ node --test tests/
 index.html              landing page and the tool itself
 app.js                  detection, masking and restore logic
 hushpaste-rules.json    detection rules and validators
-home.css                styles for the home pages; system fonts, light and dark following the device
-fonts.css               self-hosted fonts for the other pages, no external font service
+home.css                styles for the home pages with light and dark following the device
+fonts.css               self-hosted fonts for all pages, no external font service
 ru/ tr/                 Russian and Turkish translations
+art/                    SVG illustrations and icons
+reading.css             shared styles for the guides, kit and privacy notice
 guides/                 five long-form guides
 kit.html                AI Paste Safety Kit
 privacy.html            privacy notice
@@ -75,6 +77,6 @@ Two outgoing requests are permitted by the Content-Security-Policy and nothing e
 
 ## Status
 
-The free tool is live and working. The browser extension and the Pro and Team plans are scoped but not built; the pricing page collects a waitlist for them.
+The free tool is live and working. The browser extension and the Pro and Team plans are scoped but not built; the home page collects a waitlist for them.
 
 Contact: **hello@gethushpaste.com**

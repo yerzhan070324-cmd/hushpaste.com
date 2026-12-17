@@ -122,7 +122,8 @@ for (const [name, html] of pages) {
   });
   test(`${name}: no inline or third-party scripts`, () => {
     const scripts = html.match(/<script\b[^>]*>/g) || [];
-    assert.deepEqual(scripts, ['<script src="/app.js">']);
+    assert.equal(scripts.length, 1);
+    assert.match(scripts[0], /^<script src="\/app\.js(?:\?v=[0-9a-f]{8})?">$/);
   });
 }
 
@@ -142,4 +143,43 @@ for (const [why, bytes] of [
   ['binary data', Buffer.from([0xff, 0xd8, 0xff, 0x00])],
 ]) {
   test(`rejects ${why}`, async () => { await assert.rejects(read(bytes)); });
+}
+
+// Exercise the editor's own restoration logic, independent of the reference helper above.
+const helperStart = app.indexOf('  function restoreWithMap(');
+const helperEnd = app.indexOf('  function renderReply()', helperStart);
+assert.ok(helperStart > 0 && helperEnd > helperStart);
+vm.runInNewContext(app.slice(helperStart, helperEnd), ctx);
+
+test('editor highlights escape markup in both views', () => {
+  const a = analyze('<em>demo@example.com</em> & <Team>', '<Team>');
+  for (const html of [a.raw, a.html]) {
+    assert.ok(!html.includes('<em>') && !html.includes('<Team>'));
+    assert.ok(html.includes('&lt;em&gt;') && html.includes('&amp;'));
+  }
+  assert.equal(a.plain, '<em>[EMAIL_1]</em> & [CUSTOM_1]');
+  assert.equal(a.raw.match(/class="raw"/g).length, 2);
+});
+test('copy text has no display markup and repeated placeholders restore every time', () => {
+  const text = 'Anna <test@example.com> asked Anna';
+  const a = analyze(text, 'Anna');
+  assert.equal(a.plain, '[CUSTOM_1] <[EMAIL_1]> asked [CUSTOM_1]');
+  const r = ctx.restoreWithMap(a.plain, a.tokens);
+  assert.equal(r.text, text);
+  assert.equal(r.hits, 3);
+});
+test('restoration keeps unknown and edited placeholders unchanged', () => {
+  const a = analyze('demo@example.com');
+  const r = ctx.restoreWithMap('[Email_1] [EMAIL_9] [EMAIL_1]', a.tokens);
+  assert.equal(r.text, '[Email_1] [EMAIL_9] demo@example.com');
+  assert.equal(r.hits, 1);
+});
+const locale = {};
+vm.runInNewContext(app.slice(app.indexOf('var I18N'), app.indexOf('var T = I18N')), locale);
+for (const [lang, strings] of Object.entries(locale.I18N)) {
+  test(lang + ' example masks all four values and restores exactly', () => {
+    const a = analyze(strings.sample);
+    assert.deepEqual(Array.from(a.tokens, t => t.type), ['EMAIL','API_KEY','IP_ADDRESS','PHONE']);
+    assert.equal(ctx.restoreWithMap(a.plain, a.tokens).text, strings.sample);
+  });
 }
